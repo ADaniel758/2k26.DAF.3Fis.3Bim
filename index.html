@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Física 3ª Série — 3º Bimestre • Colégio Rede Decisão DAF — Anália Franco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#071310; --panel:#0c211b; --line:#1e4a3c; --line2:#2f785e;
+  --txt:#eaf6f0; --mut:#9fc6b8; --dim:#6f9487;
+  --cy:#57d7e6; --am:#7df29b; --cor:#ff8a4d; --ok:#3fd68f;
+  --paper:#f4efe3; --inkp:#182430; --redp:#d94f30;
+  --disp:'Archivo',sans-serif; --body:'Instrument Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--txt);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(150,225,190,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(150,225,190,.03) 1px,transparent 1px);background-size:34px 34px;pointer-events:none;z-index:0}
+.noise{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+::selection{background:var(--am);color:#062015}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--mono);cursor:pointer;background:none;border:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 26px;position:relative;z-index:2}
+section{scroll-margin-top:72px;position:relative;padding:86px 0}
+.mono{font-family:var(--mono)}
+.cy{color:var(--cy)}.am{color:var(--am)}.cor{color:var(--cor)}.dim{color:var(--dim)}
+.f{font-family:var(--mono);color:var(--am);font-size:.94em;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;border:1px solid var(--line2);color:var(--mut);padding:4px 9px;border-radius:3px}
+.chip.a{border-color:rgba(125,242,155,.5);color:var(--am)}
+.chip.c{border-color:rgba(87,215,230,.45);color:var(--cy)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--txt);border:1px solid var(--line2);padding:11px 18px;border-radius:4px;transition:.25s;background:rgba(10,30,24,.6)}
+.btn:hover{border-color:var(--am);color:var(--am);transform:translateY(-2px)}
+.btn.amb{border-color:rgba(125,242,155,.55);color:var(--am)}
+.btn.amb:hover{background:var(--am);color:#062015}
+.v{font-style:normal;color:var(--am);border-bottom:1px dashed rgba(125,242,155,.7);cursor:help;outline:none}
+#vtip{position:fixed;z-index:200;max-width:280px;background:var(--paper);color:var(--inkp);border:1px solid #c9bfa8;padding:10px 13px;font-family:var(--mono);font-size:11px;line-height:1.55;box-shadow:0 14px 30px rgba(0,8,16,.5);opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}
+#vtip.on{opacity:1;transform:none}
+#vtip b{color:var(--redp)}
+#vtip .un{display:block;margin-top:5px;color:#41586b}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:58px;display:flex;align-items:center;gap:22px;padding:0 22px;background:rgba(7,19,16,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand b{font-family:var(--disp);font-stretch:115%;font-size:13px;letter-spacing:.6px}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase}
+.tnav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tnav::-webkit-scrollbar{display:none}
+.tnav a{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim);padding:8px 11px;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
+.tnav a:hover{color:var(--am)}
+.tnav a.on{color:var(--am);border-bottom-color:var(--am)}
+.topbar .btn{padding:8px 14px}
+.hero{position:relative;min-height:96vh;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:120px 0 60px;background:radial-gradient(1100px 560px at 78% 18%,rgba(125,242,155,.08),transparent 60%),radial-gradient(900px 500px at 8% 92%,rgba(87,215,230,.07),transparent 60%)}
+.hero .wm{position:absolute;right:-2%;top:4%;font-family:var(--disp);font-weight:900;font-stretch:125%;font-size:22vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(125,242,155,.09);pointer-events:none;user-select:none;z-index:1}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;color:var(--am);text-transform:uppercase;margin-bottom:20px;min-height:18px}
+.h1{font-family:var(--disp);font-weight:850;font-stretch:120%;text-transform:uppercase;font-size:clamp(40px,6vw,80px);line-height:.98}
+.h1 .l2{color:var(--am)}
+.lm{overflow:hidden}.lm>span{display:block;transform:translateY(112%);transition:transform .9s cubic-bezier(.2,.7,.15,1)}
+.lm.in>span{transform:none}
+.hero-lead{margin:24px 0 26px;max-width:540px;color:var(--mut);font-size:17px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;margin-top:44px;border:1px solid var(--line);flex-wrap:wrap}
+.stats div{flex:1;min-width:110px;padding:14px 14px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:none}
+.stats b{font-family:var(--disp);font-stretch:115%;font-size:24px;color:var(--am);display:block}
+.stats span{font-family:var(--mono);font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+.bancada{border:1px solid var(--line2);background:linear-gradient(180deg,#0c231c,#081712);padding:18px;position:relative;box-shadow:0 30px 60px rgba(0,10,8,.5)}
+.bancada::before,.bancada::after,.sim::before,.sim::after{content:'';position:absolute;width:14px;height:14px;border:1px solid var(--line2)}
+.bancada::before,.sim::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+.bancada::after,.sim::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+.sim-title{font-family:var(--mono);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--am);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sim-title .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cv{width:100%;display:block;background:#06130e;border:1px solid var(--line);touch-action:none}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:14px}
+.ro{border:1px solid var(--line);padding:9px 11px;background:rgba(7,19,16,.5)}
+.ro b{font-family:var(--mono);font-size:16px;color:var(--am);display:block;font-weight:500}
+.ro span{font-family:var(--mono);font-size:8.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+.hint{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:10px;letter-spacing:.5px}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(8,24,19,.7)}
+.tk{display:flex;width:max-content;animation:tk 36s linear infinite}
+.tk span{font-family:var(--mono);font-size:12px;color:var(--dim);padding:11px 0 11px 26px;white-space:nowrap}
+.tk span i{color:var(--am);font-style:normal;margin-left:26px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:38px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);color:var(--am);font-size:12px;letter-spacing:2px}
+.sec-title{font-family:var(--disp);font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:clamp(26px,3.4vw,40px)}
+.sec-sub{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1.5px;margin-left:auto;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.pcard{background:var(--panel);border:1px solid var(--line2);padding:20px 18px;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.pcard:hover{transform:rotate(0) translateY(-8px);box-shadow:0 26px 50px rgba(0,8,6,.55);z-index:3}
+.pcard .wkt{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--am);text-transform:uppercase}
+.pcard .cap{font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:34px;color:transparent;-webkit-text-stroke:1.5px var(--line2);line-height:1;margin:6px 0 8px}
+.pcard h3{font-family:var(--disp);font-stretch:112%;text-transform:uppercase;font-size:15px;margin-bottom:10px}
+.pcard ul{list-style:none;margin:8px 0 12px}
+.pcard li{font-size:12px;color:var(--mut);padding:3px 0 3px 14px;position:relative}
+.pcard li::before{content:'▸';position:absolute;left:0;color:var(--am);font-size:10px}
+.pcard .go{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--cy)}
+.wk-head{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:end;margin-bottom:44px}
+.wk-idx{font-family:var(--disp);font-weight:900;font-stretch:125%;font-size:clamp(72px,9vw,124px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--line2)}
+.wk-meta .k{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;color:var(--am);text-transform:uppercase;margin-bottom:12px}
+.wk-title{font-family:var(--disp);font-weight:820;font-stretch:118%;text-transform:uppercase;font-size:clamp(26px,3.6vw,44px)}
+.wk-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.placa{background:var(--paper);color:var(--inkp);padding:22px 22px 18px;max-width:330px;transform:rotate(1.8deg);position:relative;box-shadow:0 18px 34px rgba(0,8,16,.5);font-size:14.5px;font-style:italic}
+.placa::before{content:'';position:absolute;top:-9px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--redp);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.placa .aut{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--redp);margin-top:12px}
+.aula{display:grid;grid-template-columns:250px 1fr;gap:46px;align-items:start}
+.mapa{position:sticky;top:80px;border:1px solid var(--line2);background:var(--panel);padding:20px}
+.mapa h4{font-family:var(--mono);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--am);margin-bottom:12px}
+.mapa a{display:block;font-family:var(--mono);font-size:11px;color:var(--mut);padding:6px 0;border-bottom:1px dashed var(--line);transition:.2s}
+.mapa a:hover{color:var(--am);padding-left:6px}
+.mapa .obj{margin-top:16px}
+.mapa .obj li{font-size:12.5px;color:var(--mut);list-style:none;padding:4px 0 4px 20px;position:relative}
+.mapa .obj li::before{content:'☑';position:absolute;left:0;color:var(--cy)}
+.bloco{margin-bottom:48px}
+.bloco>header{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.bnum{font-family:var(--mono);color:var(--am);font-size:12px;letter-spacing:1.5px}
+.bnum.m{color:var(--cor)}.bnum.e{color:var(--cy)}
+.bloco h3{font-family:var(--disp);font-stretch:112%;text-transform:uppercase;font-size:20px}
+.bloco p{color:#d5e8de;margin-bottom:12px;max-width:760px}
+.nota{border:1px dashed var(--line2);padding:14px 18px 14px 44px;color:var(--mut);font-size:14.5px;position:relative;margin:16px 0;max-width:760px;background:rgba(10,30,24,.4)}
+.nota::before{content:'▣';position:absolute;left:16px;top:14px;color:var(--cy)}
+.nota.am::before{color:var(--am)}
+.ideia{border-left:3px solid var(--am);background:rgba(125,242,155,.06);padding:12px 16px;margin:14px 0;font-size:15px;color:#e2f2e8;max-width:760px}
+.ideia b{color:var(--am);font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:4px}
+.formula-card{background:#0d2a20;border:1px solid var(--line2);border-left:4px solid var(--am);padding:16px 20px;margin:16px 8px 16px 0;display:inline-block;min-width:280px;vertical-align:top}
+.fc-name{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.fc-eq{font-family:var(--mono);font-size:22px;color:var(--am);margin:6px 0 4px}
+.fc-un{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.fc-leg{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:4px;max-width:560px}
+.fc-leg span{font-family:var(--mono);font-size:10.5px;color:var(--mut);line-height:1.5}
+table.tb{border-collapse:collapse;margin:14px 0;font-size:14px;max-width:640px;width:100%}
+.tb th{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--am);border-bottom:1px solid var(--line2);text-align:left;padding:8px 12px}
+.tb td{border-bottom:1px solid var(--line);padding:8px 12px;color:#d5e8de}
+.tb td:last-child,.tb th:last-child{text-align:right;font-family:var(--mono)}
+details.exemplo{border:1px solid var(--line2);margin:16px 0;max-width:760px;background:rgba(10,30,24,.5)}
+details.exemplo summary{cursor:pointer;padding:14px 18px;font-family:var(--mono);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--am);list-style:none;display:flex;gap:10px;align-items:center}
+details.exemplo summary::before{content:'✎'}
+details.exemplo[open] summary{border-bottom:1px dashed var(--line)}
+.ex-b{padding:16px 20px}
+.ex-b .st{padding:8px 0 8px 34px;position:relative;color:#d5e8de;font-size:14.5px}
+.ex-b .st b{font-family:var(--mono);position:absolute;left:0;color:var(--am)}
+.fig{margin:20px 0;max-width:860px}
+.fig svg{width:100%;height:auto;display:block;border:1px solid var(--line2);background:#08170f}
+.figcap{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase;margin-top:8px}
+.sim{background:linear-gradient(180deg,#0c231c,#081712);border:1px solid var(--line2);padding:22px;position:relative;margin:22px 0}
+.sim h4{font-family:var(--disp);font-stretch:110%;text-transform:uppercase;font-size:16px;margin-bottom:4px}
+.sim .sdesc{font-size:13.5px;color:var(--dim);margin-bottom:16px;max-width:660px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 13px;border:1px solid var(--line2);color:var(--mut);transition:.2s}
+.tab.on{color:var(--am);border-color:var(--am);background:rgba(125,242,155,.06)}
+.ctrl{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0;align-items:center}
+.ctrl label{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;gap:6px;min-width:150px}
+.ctrl input[type=range]{accent-color:var(--am);width:170px}
+.ctrl select{font-family:var(--mono);background:#06130e;border:1px solid var(--line2);color:var(--txt);padding:7px 10px;font-size:13px}
+.pane{display:none}.pane.on{display:block}
+.preset{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;border:1px solid var(--line2);padding:7px 11px;color:var(--mut);transition:.2s;margin-right:6px;margin-bottom:6px}
+.preset:hover{color:var(--am);border-color:var(--am)}
+.seg{display:inline-flex;border:1px solid var(--line2)}
+.seg button{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;padding:8px 12px;color:var(--dim)}
+.seg button.on{background:rgba(125,242,155,.12);color:var(--am)}
+.quiz{border:1px solid var(--line2);background:var(--panel);padding:22px;margin:18px 0}
+.q-tag{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--am);margin-bottom:10px}
+.quiz p.qt{font-size:15.5px;margin-bottom:14px;color:var(--txt)}
+.opt{display:block;width:100%;text-align:left;font-family:var(--body);font-size:14px;color:var(--mut);border:1px solid var(--line);padding:11px 14px;margin-bottom:8px;transition:.2s;border-radius:3px}
+.opt:hover{border-color:var(--am);color:var(--txt);transform:translateX(4px)}
+.opt.ok{border-color:var(--ok);background:rgba(63,214,143,.12);color:#dff7ec}
+.opt.bad{border-color:var(--cor);background:rgba(255,138,77,.1);color:#ffd9cf}
+.opt:disabled{cursor:default;transform:none}
+.qexp{display:none;border-left:3px solid var(--ok);background:rgba(63,214,143,.06);padding:12px 16px;font-size:14px;color:#d5e8de;margin-top:10px}
+.qexp.on{display:block}
+.mural{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.foto{background:var(--paper);padding:10px 10px 14px;transform:rotate(var(--r,0));box-shadow:0 20px 40px rgba(0,8,16,.5);transition:transform .4s;position:relative}
+.foto::before{content:'';position:absolute;top:-8px;left:50%;width:70px;height:18px;background:rgba(125,242,155,.5);transform:translateX(-50%) rotate(-2deg)}
+.foto:hover{transform:rotate(0) scale(1.03);z-index:2}
+.foto .ph{aspect-ratio:4/3;background:#fbf7ec;border:1px solid #d8cfba;overflow:hidden}
+.foto .ph svg{width:100%;height:100%}
+.foto figcaption{font-family:var(--mono);font-size:11px;color:#33424f;margin-top:10px;line-height:1.5}
+.foto figcaption b{color:var(--redp)}
+.mural svg text{font-family:'IBM Plex Mono',monospace}
+.mural svg .fl{stroke-dasharray:5 5;animation:dash 1.3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.varcard{border:1px solid var(--line2);background:var(--panel);padding:14px 16px;display:flex;gap:14px;align-items:flex-start;transition:.25s}
+.varcard:hover{border-color:var(--am);transform:translateY(-3px)}
+.varcard .sym{font-family:var(--mono);font-size:22px;color:var(--am);min-width:48px;line-height:1.2}
+.varcard b{font-size:13px;display:block}
+.varcard p{font-size:12px;color:var(--mut);line-height:1.5}
+.varcard .un{font-family:var(--mono);font-size:10px;color:var(--cy);display:block;margin-top:4px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.bncc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bnc-card{border:1px solid var(--line2);background:var(--panel);padding:24px}
+.bnc-card .cd{font-family:var(--mono);font-size:13px;color:var(--am);letter-spacing:1px;margin-bottom:12px}
+.bnc-card p{font-size:14px;color:var(--mut)}
+.comp2{display:grid;grid-template-columns:1fr 1tr? }
+footer{border-top:1px solid var(--line);padding:70px 0 40px;position:relative;z-index:2}
+.foot-big{font-family:var(--disp);font-weight:900;font-stretch:122%;text-transform:uppercase;font-size:clamp(44px,8vw,110px);line-height:.95;margin-bottom:30px}
+.foot-big em{font-style:normal;color:var(--am)}
+.foot-g{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;color:var(--dim);font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;line-height:2}
+.foot-g b{color:var(--mut)}
+.deck{position:fixed;inset:0;background:#04100b;z-index:100;display:none;flex-direction:column}
+.deck.open{display:flex}
+.dk-top{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dk-top .wt{display:flex;gap:6px}
+.dk-top .wt button{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;border:1px solid var(--line2);padding:7px 12px;color:var(--dim)}
+.dk-top .wt button.on{color:var(--am);border-color:var(--am)}
+.dk-count{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1.5px;margin-left:auto}
+.dk-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:36px;overflow:auto}
+.slide{max-width:1020px;width:100%;animation:sIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes sIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.sl-cap{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;color:var(--am);text-transform:uppercase;margin-bottom:16px}
+.sl-title{font-family:var(--disp);font-weight:850;font-stretch:118%;text-transform:uppercase;font-size:clamp(30px,4.6vw,58px);line-height:1.02;margin-bottom:22px}
+.slide ul.items{list-style:none}
+.slide ul.items li{padding:10px 0 10px 30px;position:relative;font-size:clamp(15px,1.7vw,19px);color:#dcefe4;border-bottom:1px dashed var(--line)}
+.slide ul.items li::before{content:'▸';position:absolute;left:4px;color:var(--am)}
+.sl-formula{font-family:var(--mono);font-size:clamp(20px,3vw,34px);color:var(--am);border:1px solid rgba(125,242,155,.4);padding:20px 28px;display:inline-block;margin:14px 0;background:rgba(125,242,155,.05)}
+.sl-leg{margin-top:20px;border-top:1px dashed var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;list-style:none}
+.slide .sl-leg li{padding:2px 0;border:none;font-size:13.5px;color:var(--mut)}
+.slide .sl-leg li::before{content:none}
+.sl-leg b{font-family:var(--mono);color:var(--am);margin-right:6px}
+.sl-frase{font-size:clamp(22px,3.4vw,40px);font-style:italic;line-height:1.3;max-width:820px}
+.sl-aut{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--am);margin-top:22px}
+.sl-prox{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:34px;letter-spacing:1px}
+.slide .opt{max-width:720px}
+.dk-bot{display:flex;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid var(--line)}
+.dk-btn{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;border:1px solid var(--line2);padding:9px 16px;color:var(--txt);transition:.2s}
+.dk-btn:hover{border-color:var(--am);color:var(--am)}
+.dk-bar{flex:1;height:2px;background:var(--line);position:relative}
+.dk-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--am);transition:width .35s}
+.dk-notes{display:none;padding:12px 26px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--mut);background:rgba(125,242,155,.04)}
+.dk-notes.on{display:block}
+.dk-notes b{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--am);text-transform:uppercase;display:block;margin-bottom:4px}
+body.lock{overflow:hidden}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--d,0s),transform .8s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1080px){.cards{grid-template-columns:repeat(2,1fr)}.bncc-g{grid-template-columns:1fr}.mural{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:100px}.aula{grid-template-columns:1fr}.mapa{position:static}.wk-head{grid-template-columns:1fr}.placa{max-width:100%;transform:none}.comp2{grid-template-columns:1fr}.sl-leg{grid-template-columns:1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.mural{grid-template-columns:1fr}.stats div{min-width:46%}}
+@media(prefers-reduced-motion:reduce){
+ *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .tk{animation:none}.mural svg .fl{animation:none}
+ .rv{opacity:1;transform:none}.lm>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div id="vtip" role="tooltip"></div>
+
+<header class="topbar">
+  <a class="brand" href="#abertura">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="13" stroke="#7df29b" stroke-width="1.4"/><path d="M8 19 L15 8 L22 19" stroke="#7df29b" stroke-width="2" fill="none"/><circle cx="15" cy="20" r="3" fill="#57d7e6"/></svg>
+    <span><b>COLÉGIO REDE DECISÃO DAF</b><small>Anália Franco • Física • 3ª Série EM • Sistema SAS</small></span>
+  </a>
+  <nav class="tnav" id="tnav">
+    <a href="#roteiro">Roteiro</a><a href="#s25">Sem. 25</a><a href="#s26">Sem. 26</a><a href="#s27">Sem. 27</a><a href="#s28">Sem. 28</a><a href="#s29">Sem. 29</a><a href="#mural">Mural</a><a href="#formulario">Formulário</a><a href="#variaveis">Variáveis</a>
+  </nav>
+  <button class="btn amb" data-open="25">▶ Apresentação</button>
+</header>
+
+<main>
+<section class="hero" id="abertura">
+  <div class="wm" aria-hidden="true">Σp</div>
+  <div class="wrap" style="display:contents">
+    <div style="position:relative;z-index:2">
+      <p class="kicker" id="kick">MOMENTO • CALOR • CAMPOS — REVISÃO 3ª SÉRIE</p>
+      <h1 class="h1">
+        <span class="lm in"><span>O momento se conserva,</span></span>
+        <span class="lm in" style="transition-delay:.15s"><span class="l2">o conhecimento se soma.</span></span>
+      </h1>
+      <p class="hero-lead">Material de revisão do <b>Livro 3</b> — 3ª Série, 3º bimestre, em <b>três frentes por semana</b>: (A) Mecânica — impulso, momento, estática; (B) Térmica — termologia, calorimetria, fases; (C) Eletro‑Mag — magnetismo, força magnética, indução. <b>Toque em <i class="v" data-v="Qm">Q</i>, <i class="v" data-v="I">I</i>, <i class="v" data-v="B">B</i>, <i class="v" data-v="tau">τ</i>, <i class="v" data-v="Phi">Φ</i>…</b></p>
+      <div class="hero-meta">
+        <span class="chip a">Livro 3 • Cap. 8, 9, 10, 14, 15, 16</span>
+        <span class="chip c">BNCC: EM13CNT101 · 301 (alinhamento)</span>
+        <span class="chip">Semanas 25 → 29</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="#s25">Começar pela Semana 25 ↓</a>
+        <button class="btn amb" data-open="25">▶ Abrir apresentação</button>
+      </div>
+      <div class="stats rv">
+        <div><b>05</b><span>Semanas</span></div>
+        <div><b>06</b><span>Capítulos</span></div>
+        <div><b>16</b><span>Bancadas</span></div>
+        <div><b>15</b><span>Questões MG</span></div>
+        <div><b>40</b><span>Slides</span></div>
+        <div><b>20</b><span>Variáveis</span></div>
+      </div>
+    </div>
+    <div class="bancada rv" style="--d:.2s">
+      <div class="sim-title"><span>Bancada 00 — Trilho de colisões (momento conservado)</span><span class="dot"></span></div>
+      <canvas id="hvCv" class="cv" style="height:330px"></canvas>
+      <div class="read">
+        <div class="ro"><b id="hcQ0">0</b><span>Q antes (kg·m/s)</span></div>
+        <div class="ro"><b id="hcQ1">0</b><span>Q agora (conserva!)</span></div>
+        <div class="ro"><b id="hcE0">0</b><span>Ec antes (J)</span></div>
+        <div class="ro"><b id="hcE1">0</b><span>Ec agora</span></div>
+      </div>
+      <div class="ctrl" style="margin-top:8px">
+        <label>m₁ <input type="range" id="hvM1" min="1" max="10" step="1" value="3"></label>
+        <label>v₁ <input type="range" id="hvV1" min="-6" max="6" step="0.5" value="3"></label>
+        <label>m₂ <input type="range" id="hvM2" min="1" max="10" step="1" value="3"></label>
+        <label>v₂ <input type="range" id="hvV2" min="-6" max="6" step="0.5" value="-2"></label>
+        <span class="seg" id="hvType"><button class="on" data-m="ela">Elástica</button><button data-m="ine">Perf. inelástica</button></span>
+      </div>
+      <p class="hint">▲ O momento total <b>não muda</b> em nenhuma colisão; a energia cinética só se conserva na elástica.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section id="roteiro">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">SEÇÃO 01</span><h2 class="sec-title" data-scr="ROTEIRO DO BIMESTRE">Roteiro do bimestre</h2><span class="sec-sub">Três frentes • Livro 3 • 3ª Série</span></div>
+    <div class="cards">
+      <article class="pcard rv" style="--r:-1.4deg"><span class="wkt">Semana 25</span><div class="cap">14·8</div><h3>Momento, termologia, ímãs</h3>
+        <ul><li>A: Q, impulso, colisões</li><li>B: escalas, dilatação</li><li>C: ímãs, campo, Oersted</li></ul>
+        <a class="go" href="#s25">Ir para a aula →</a></article>
+      <article class="pcard rv" style="--r:1.2deg;--d:.08s"><span class="wkt">Semana 26</span><div class="cap">14·9</div><h3>Colisões, calorimetria, F magnética</h3>
+        <ul><li>A: conservação e colisões</li><li>B: c, C, propagação</li><li>C: F=qvB, fios, espira, Hall</li></ul>
+        <a class="go" href="#s26">Ir para a aula →</a></article>
+      <article class="pcard rv" style="--r:-1deg;--d:.16s"><span class="wkt">Semana 27</span><div class="cap">15·9</div><h3>Estática I + térmica + magnética</h3>
+        <ul><li>A: centro de massa, ponto material</li><li>B: calorimetria</li><li>C: força magnética</li></ul>
+        <a class="go" href="#s27">Ir para a aula →</a></article>
+      <article class="pcard rv" style="--r:1.4deg;--d:.24s"><span class="wkt">Semana 28</span><div class="cap">15·9</div><h3>Estática I (aprofundamento)</h3>
+        <ul><li>A: equilíbrio de forças</li><li>B: calorimetria (revisão)</li><li>C: força magnética (revisão)</li></ul>
+        <a class="go" href="#s28">Ir para a aula →</a></article>
+      <article class="pcard rv" style="--r:-1.2deg;--d:.32s"><span class="wkt">Semana 29</span><div class="cap">16·10</div><h3>Estática II, fases, indução</h3>
+        <ul><li>A: corpo extenso, alavanca</li><li>B: calor latente, diagramas</li><li>C: Faraday, fluxo, fem • Simulado</li></ul>
+        <a class="go" href="#s29">Ir para a aula →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMANA 25 ============ -->
+<section id="s25" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="wk-head">
+      <div class="wk-idx rv">25</div>
+      <div class="wk-meta">
+        <p class="k">Semana 25 • Cap. 14 (A) • Cap. 8 (B) • Cap. 8 (C) • BNCC EM13CNT101 · 301</p>
+        <h2 class="wk-title"><span data-scr="MOMENTO • TERMOS • ÍMÃS">Momento, termologia e ímãs</span></h2>
+        <div class="wk-chips"><span class="chip a">Impulso e Q</span><span class="chip a">Escalas e dilatação</span><span class="chip a">Campo magnético</span></div>
+      </div>
+      <div class="placa rv" style="--d:.15s">“Se vi mais longe, foi por estar sobre ombros de gigantes.”<span class="aut">— Isaac Newton</span></div>
+    </div>
+    <div class="aula">
+      <aside class="mapa rv">
+        <h4>Mapa da aula</h4>
+        <a href="#s25a">A — Impulso e momento</a><a href="#s25b">B — Termologia e dilatação</a><a href="#s25c">C — Magnetismo</a><a href="#s25sim">Bancada 25</a><a href="#s25mg">Bloco MG</a>
+        <div class="obj"><h4>Objetivos</h4><ul><li>Aplicar Q = mv e I = FΔt.</li><li>Converter escalas e dilatar corpos.</li><li>Descrever campo de ímã e Oersted.</li></ul></div>
+      </aside>
+      <div class="conteudo">
+        <article class="bloco rv" id="s25a">
+          <header><span class="bnum">FRENTE A • CAP. 14</span><h3>Impulso e quantidade de movimento</h3></header>
+          <div class="formula-card"><span class="fc-name">Quantidade de movimento</span>
+            <div class="fc-eq"><i class="v" data-v="Qm">Q</i> = <i class="v" data-v="m">m</i> · <i class="v" data-v="v">v</i></div>
+            <span class="fc-un">vetor, na direção de v • kg·m/s</span>
+            <div class="fc-leg"><span><i class="v" data-v="Qm">Q</i> — quantidade de movimento; <i class="v" data-v="m">m</i> — massa (kg); <i class="v" data-v="v">v</i> — velocidade (m/s).</span></div></div>
+          <div class="formula-card"><span class="fc-name">Impulso (Teorema do Impulso)</span>
+            <div class="fc-eq"><i class="v" data-v="I">I</i> = <i class="v" data-v="F">F</i> · Δ<i class="v" data-v="t">t</i> = Δ<i class="v" data-v="Qm">Q</i></div>
+            <span class="fc-un">impulso = área sob o gráfico F × t • N·s</span>
+            <div class="fc-leg"><span><i class="v" data-v="I">I</i> — impulso; <i class="v" data-v="F">F</i> — força média; Δ<i class="v" data-v="t">t</i> — duração da interação.</span></div></div>
+          <p><b>Conservação:</b> se a resultante externa é nula, <span class="f">Q_antes = Q_depois</span>. <b>Colisões:</b> <i>elástica</i> conserva Ec; <i>inelástica</i> não conserva; <i>perfeitamente inelástica</i> os corpos grudam (máxima perda de Ec). O <b>coeficiente de restituição</b> <span class="f">e = v_afast/v_aprox</span> vale 1 (elástica), 0 (perf. inelástica) ou entre 0 e 1.</p>
+          <div class="ideia"><b>Ideia central</b>Airbag e “amortecer a queda” = mesmo ΔQ com Δt maior ⟹ F menor. É o teorema do impulso salvando vidas.</div>
+          <details class="exemplo"><summary>Exemplo resolvido — impulso na freada</summary><div class="ex-b">
+            <p>Carro de 1000 kg a 20 m/s para em 5 s. Força média?</p>
+            <div class="st"><b>01</b>ΔQ = 0 − 1000·20 = −20 000 kg·m/s.</div>
+            <div class="st"><b>02</b>F = ΔQ/Δt = 20 000/5 = <b class="f">4 000 N</b> (módulo) ✓</div></div></details>
+        </article>
+
+        <article class="bloco rv" id="s25b">
+          <header><span class="bnum m">FRENTE B • CAP. 8</span><h3>Termologia e dilatação térmica</h3></header>
+          <div class="formula-card"><span class="fc-name">Escalas</span>
+            <div class="fc-eq"><i class="v" data-v="TC">T_C</i>/5 = (<i class="v" data-v="TF">T_F</i>−32)/9 = (<i class="v" data-v="TK">T_K</i>−273)/5</div>
+            <span class="fc-un">equilíbrio térmico: mesma T após trocas de calor</span></div>
+          <div class="formula-card"><span class="fc-name">Dilatação</span>
+            <div class="fc-eq">Δ<i class="v" data-v="L">L</i> = L₀·<i class="v" data-v="alpha">α</i>·Δ<i class="v" data-v="T">T</i></div>
+            <span class="fc-un">superficial: 2α • volumétrica: 3α</span>
+            <div class="fc-leg"><span><i class="v" data-v="alpha">α</i> — coeficiente de dilatação linear (°C⁻¹); L₀ — comprimento inicial.</span></div></div>
+          <p>Trilhos com folgas, pontes com juntas de dilatação, tampa de vidro que “solta” com água quente, lâmina bimetálica do termostato — tudo é α em ação. A água é rebelde: entre 0 e 4 °C ela <b>contrai</b> ao aquecer.</p>
+        </article>
+
+        <article class="bloco rv" id="s25c">
+          <header><span class="bnum e">FRENTE C • CAP. 8</span><h3>Magnetismo: ímãs e campo</h3></header>
+          <p>Ímãs: polos inseparáveis, opostos se atraem. Campo <i class="v" data-v="B">B</i> com linhas <b>fechadas</b> (N→S por fora). A Terra é um ímã inclinado; <b>Ørsted (1820)</b>: corrente desvia bússola. Fontes: fio retilíneo (linhas circulares, regra da mão direita), espira e solenoide (<span class="f">B = μ₀·n·i</span> no interior). <b>Campo uniforme</b>: linhas paralelas e equidistantes (entre polos de um ferradura, por exemplo).</p>
+          <div class="ideia"><b>Ideia central</b>Carga em movimento cria campo; campo age sobre carga em movimento. Esse diálogo é o eletromagnetismo.</div>
+        </article>
+
+        <div class="sim rv" id="s25sim">
+          <div class="sim-title"><span>Bancada 25 — impulso, dilatação e fontes de B</span><span class="dot"></span></div>
+          <div class="tabs">
+            <button class="tab on" data-pane="p-imp">① Impulso = área</button>
+            <button class="tab" data-pane="p-dil">② Dilatação</button>
+            <button class="tab" data-pane="p-fon">③ Fontes de campo B</button>
+          </div>
+          <div class="pane on" id="p-imp">
+            <div class="ctrl">
+              <label>F — força média <input type="range" id="impF" min="100" max="5000" step="50" value="2000"> <span class="mono am" id="impFv">2000 N</span></label>
+              <label>Δt — duração <input type="range" id="impT" min="0.05" max="2" step="0.05" value="0.5"> <span class="mono am" id="impTv">0,50 s</span></label>
+            </div>
+            <canvas id="impCv" class="cv" style="height:220px"></canvas>
+            <div class="read"><div class="ro"><b id="impI">1000</b><span>I = F·Δt = ΔQ (N·s)</span></div><div class="ro"><b id="impCmp">—</b><span>Leitura física</span></div></div>
+          </div>
+          <div class="pane" id="p-dil">
+            <div class="ctrl">
+              <label>Material <select id="dilMat"><option value="1.2e-5">Aço (1,2×10⁻⁵)</option><option value="2.4e-5">Alumínio (2,4×10⁻⁵)</option><option value="1.7e-5">Cobre (1,7×10⁻⁵)</option><option value="0.8e-5">Vidro (0,8×10⁻⁵)</option></select></label>
+              <label>L₀ <input type="range" id="dilL" min="1" max="50" step="1" value="10"> <span class="mono am" id="dilLv">10 m</span></label>
+              <label>ΔT <input type="range" id="dilT" min="0" max="100" step="1" value="40"> <span class="mono am" id="dilTv">40 °C</span></label>
+            </div>
+            <canvas id="dilCv" class="cv" style="height:170px"></canvas>
+            <div class="read"><div class="ro"><b id="dilR">4,8</b><span>ΔL (mm)</span></div><div class="ro"><b id="dilNote">—</b><span>Comparação</span></div></div>
+          </div>
+          <div class="pane" id="p-fon">
+            <div class="ctrl">
+              <span class="seg" id="fonSeg"><button class="on" data-m="fio">Fio retilíneo</button><button data-m="sol">Solenoide</button></span>
+              <label>i — corrente <input type="range" id="fonI" min="0.5" max="10" step="0.5" value="4"> <span class="mono am" id="fonIv">4,0 A</span></label>
+              <label id="fonDl">d — distância <input type="range" id="fonD" min="0.01" max="0.2" step="0.005" value="0.05"> <span class="mono am" id="fonDv">5 cm</span></label>
+              <label id="fonNl" style="display:none">n — espiras/m <input type="range" id="fonN" min="100" max="5000" step="50" value="1000"> <span class="mono am" id="fonNv">1000</span></label>
+            </div>
+            <canvas id="fonCv" class="cv" style="height:220px"></canvas>
+            <div class="read"><div class="ro"><b id="fonB">16,0</b><span>B (µT fio / mT solen.)</span></div><div class="ro"><b id="fonNote">—</b><span>Regra da mão direita</span></div></div>
+          </div>
+        </div>
+
+        <div class="bloco" id="s25mg">
+          <header><span class="bnum">BLOCO MG</span><h3>Questões estilo exame — Semana 25</h3></header>
+          <div id="qz25"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMANA 26 ============ -->
+<section id="s26" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="wk-head">
+      <div class="wk-idx rv">26</div>
+      <div class="wk-meta">
+        <p class="k">Semana 26 • Cap. 14 (A) • Cap. 9 (B) • Cap. 9 (C) • Prepara Rede • BNCC EM13CNT101 · 301</p>
+        <h2 class="wk-title"><span data-scr="COLISÕES • CALOR • FORÇA B">Colisões, calorimetria e força magnética</span></h2>
+        <div class="wk-chips"><span class="chip a">Conservação</span><span class="chip a">Q = mcΔT</span><span class="chip a">F = qvB·senθ</span><span class="chip a">Efeito Hall</span></div>
+      </div>
+      <div class="placa rv" style="--d:.15s">“A natureza não tem pressa, mas tudo se realiza.”<span class="aut">— Lao‑Tsé (equilíbrio e propagação)</span></div>
+    </div>
+    <div class="aula">
+      <aside class="mapa rv">
+        <h4>Mapa da aula</h4>
+        <a href="#s26a">A — Colisões</a><a href="#s26b">B — Calorimetria</a><a href="#s26c">C — Força magnética</a><a href="#s26sim">Bancada 26</a><a href="#s26mg">Bloco MG</a>
+        <div class="obj"><h4>Objetivos</h4><ul><li>Resolver colisões 1D.</li><li>Calorimetria e propagação.</li><li>F em cargas, fios, espiras; Hall.</li></ul></div>
+      </aside>
+      <div class="conteudo">
+        <article class="bloco rv" id="s26a">
+          <header><span class="bnum">FRENTE A • CAP. 14</span><h3>Colisões (aprofundamento)</h3></header>
+          <div class="formula-card"><span class="fc-name">Perfeitamente inelástica</span>
+            <div class="fc-eq">(<i class="v" data-v="m">m</i>₁+<i class="v" data-v="m">m</i>₂)·<i class="v" data-v="v">v</i> = m₁v₁ + m₂v₂</div>
+            <span class="fc-un">corpos grudam; Q conserva, Ec não</span></div>
+          <div class="formula-card"><span class="fc-name">Restituição</span>
+            <div class="fc-eq"><i class="v" data-v="e">e</i> = v_afast / v_aprox</div>
+            <span class="fc-un">e = 1 elástica • 0 &lt; e &lt; 1 parcial • 0 perf. inelástica</span></div>
+          <div class="nota am"><b>Prepara Rede:</b> colisões caem todo ano — treine o par “Q conserva sempre; Ec só na elástica”.</div>
+        </article>
+        <article class="bloco rv" id="s26b">
+          <header><span class="bnum m">FRENTE B • CAP. 9</span><h3>Calorimetria e propagação</h3></header>
+          <div class="formula-card"><span class="fc-name">Calor sensível</span>
+            <div class="fc-eq"><i class="v" data-v="Q">Q</i> = <i class="v" data-v="m">m</i>·<i class="v" data-v="c">c</i>·Δ<i class="v" data-v="T">T</i></div>
+            <span class="fc-un">C = m·c (capacidade térmica) • ΣQ = 0 no calorímetro</span>
+            <div class="fc-leg"><span><i class="v" data-v="c">c</i> — calor específico; <i class="v" data-v="C">C</i> — capacidade térmica do corpo.</span></div></div>
+          <p>Propagação: <b>condução</b> (contato, metais), <b>convecção</b> (correntes de fluido), <b>irradiação</b> (ondas, vácuo).</p>
+        </article>
+        <article class="bloco rv" id="s26c">
+          <header><span class="bnum e">FRENTE C • CAP. 9</span><h3>Força magnética</h3></header>
+          <div class="formula-card"><span class="fc-name">Força sobre carga</span>
+            <div class="fc-eq"><i class="v" data-v="F">F</i> = <i class="v" data-v="q">q</i>·<i class="v" data-v="v">v</i>·<i class="v" data-v="B">B</i>·sen<i class="v" data-v="theta">θ</i></div>
+            <span class="fc-un">⊥ a v e a B (mão direita) • trajetória circular se v ⊥ B</span>
+            <div class="fc-leg"><span><i class="v" data-v="q">q</i> — carga (C); raio da órbita: r = mv/(qB).</span></div></div>
+          <div class="formula-card"><span class="fc-name">Fio, fios paralelos e espira</span>
+            <div class="fc-eq">F = B·i·L • F/L = μ₀·i₁i₂/(2πd) • τ = N·i·A·B·senθ</div>
+            <span class="fc-un">correntes同 sentido atraem; opostos repelem</span></div>
+          <p><b>Efeito Hall:</b> portadores em campo B acumulam‑se numa face do condutor, criando uma tensão transversal — o <em>signal</em> que revela o sinal da carga (nos metais: elétrons).</p>
+        </article>
+
+        <div class="sim rv" id="s26sim">
+          <div class="sim-title"><span>Bancada 26 — calor e força magnética</span><span class="dot"></span></div>
+          <div class="tabs">
+            <button class="tab on" data-pane="p-ce">① Calores específicos</button>
+            <button class="tab" data-pane="p-pm">② Partícula em B</button>
+            <button class="tab" data-pane="p-fp">③ Fios paralelos</button>
+          </div>
+          <div class="pane on" id="p-ce">
+            <div class="ctrl"><label>P — potência da fonte <input type="range" id="ceP" min="20" max="200" step="5" value="80"> <span class="mono am" id="cePv">80 cal/s</span></label></div>
+            <canvas id="ceCv" class="cv" style="height:260px"></canvas>
+            <p class="hint">Mesma massa (100 g), mesma potência: a água (c maior) aquece devagar; o cobre dispara.</p>
+          </div>
+          <div class="pane" id="p-pm">
+            <div class="ctrl">
+              <label>m <input type="range" id="pmM" min="1" max="10" step="1" value="4"></label>
+              <label>v <input type="range" id="pmV" min="1" max="10" step="0.5" value="5"></label>
+              <label>B <input type="range" id="pmB" min="0.2" max="3" step="0.1" value="1"></label>
+              <span class="seg" id="pmQ"><button class="on" data-m="1">q &gt; 0</button><button data-m="-1">q &lt; 0</button></span>
+            </div>
+            <canvas id="pmCv" class="cv" style="height:280px"></canvas>
+            <div class="read"><div class="ro"><b id="pmR">20,0</b><span>r = mv/qB (u.a.)</span></div><div class="ro"><b id="pmS">anti‑horário</b><span>Sentido (B saindo ●)</span></div></div>
+          </div>
+          <div class="pane" id="p-fp">
+            <div class="ctrl">
+              <label>i₁ <input type="range" id="fpI1" min="1" max="10" step="0.5" value="5"></label>
+              <label>i₂ <input type="range" id="fpI2" min="1" max="10" step="0.5" value="5"></label>
+              <label>d <input type="range" id="fpD" min="0.02" max="0.2" step="0.01" value="0.08"> <span class="mono am" id="fpDv">8 cm</span></label>
+              <span class="seg" id="fpDir"><button class="on" data-m="same">mesmo sentido</button><button data-m="opp">opostos</button></span>
+            </div>
+            <canvas id="fpCv" class="cv" style="height:240px"></canvas>
+            <div class="read"><div class="ro"><b id="fpF">62,5</b><span>F/L (µN/m)</span></div><div class="ro"><b id="fpS">atraem</b><span>Interação</span></div></div>
+          </div>
+        </div>
+
+        <div class="bloco" id="s26mg">
+          <header><span class="bnum">BLOCO MG</span><h3>Questões estilo exame — Semana 26</h3></header>
+          <div id="qz26"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMANA 27 ============ -->
+<section id="s27" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="wk-head">
+      <div class="wk-idx rv">27</div>
+      <div class="wk-meta">
+        <p class="k">Semana 27 • Cap. 15 (A) • Cap. 9 (B) • Cap. 9 (C) • BNCC EM13CNT101 · 301</p>
+        <h2 class="wk-title"><span data-scr="ESTÁTICA I + REVISÕES">Estática I, calorimetria e força magnética</span></h2>
+        <div class="wk-chips"><span class="chip a">Centro de massa</span><span class="chip a">Equilíbrio do ponto</span><span class="chip a">F = B·i·L</span></div>
+      </div>
+      <div class="placa rv" style="--d:.15s">“Todo corpo persevera em repouso ou movimento retilíneo uniforme, salvo se forçado a mudar por forças impressas.”<span class="aut">— Newton, 1ª Lei (a alma da estática)</span></div>
+    </div>
+    <div class="aula">
+      <aside class="mapa rv">
+        <h4>Mapa da aula</h4>
+        <a href="#s27a">A — Estática do ponto</a><a href="#s27b">B — Calorimetria (rev.)</a><a href="#s27c">C — Condutor em B</a><a href="#s27sim">Bancada 27</a><a href="#s27mg">Bloco MG</a>
+        <div class="obj"><h4>Objetivos</h4><ul><li>Localizar centro de massa.</li><li>Equilibrar forças concorrentes.</li><li>Força em condutor e espira.</li></ul></div>
+      </aside>
+      <div class="conteudo">
+        <article class="bloco rv" id="s27a">
+          <header><span class="bnum">FRENTE A • CAP. 15</span><h3>Estática I: ponto material</h3></header>
+          <div class="formula-card"><span class="fc-name">Equilíbrio do ponto material</span>
+            <div class="fc-eq">Σ<i class="v" data-v="F">F</i> = 0</div>
+            <span class="fc-un">ΣFx = 0 e ΣFy = 0</span></div>
+          <p><b>Centro de massa (CM)</b>: ponto que concentra a massa para efeitos de translação; em campo uniforme coincide com o <b>centro de gravidade</b>. Em figuras homogêneas: o centro geométrico; o CM pode ficar <em>fora</em> do corpo (argola, bumerangue).</p>
+          <div class="ideia"><b>Ideia central</b>Ponto em equilíbrio = forças “fecham o polígono”. Desenhe o diagrama de corpo livre sempre.</div>
+        </article>
+        <article class="bloco rv" id="s27b">
+          <header><span class="bnum m">FRENTE B • CAP. 9</span><h3>Calorimetria (revisão ativa)</h3></header>
+          <p>Retome com o simulador da Semana 26: compare inclinações e explique por que o litoral tem clima ameno (c da água). Reforce <span class="f">ΣQ = 0</span> em misturas.</p>
+        </article>
+        <article class="bloco rv" id="s27c">
+          <header><span class="bnum e">FRENTE C • CAP. 9</span><h3>Força em condutor e espira</h3></header>
+          <div class="formula-card"><span class="fc-name">Condutor retilíneo</span>
+            <div class="fc-eq"><i class="v" data-v="F">F</i> = <i class="v" data-v="B">B</i>·<i class="v" data-v="i">i</i>·<i class="v" data-v="L">L</i>·sen<i class="v" data-v="theta">θ</i></div>
+            <span class="fc-un">princípio do motor elétrico</span>
+            <div class="fc-leg"><span><i class="v" data-v="i">i</i> — corrente (A); <i class="v" data-v="L">L</i> — comprimento imerso no campo.</span></div></div>
+          <p>Espira em campo uniforme sofre <b>torque</b> τ = N·i·A·B·senθ — o ponteiro do galvanômetro e o rotor do motor nascem aqui.</p>
+        </article>
+
+        <div class="sim rv" id="s27sim">
+          <div class="sim-title"><span>Bancada 27 — equilíbrio e torque</span><span class="dot"></span></div>
+          <div class="tabs">
+            <button class="tab on" data-pane="p-st">① Ponto suspenso (2 cordas)</button>
+            <button class="tab" data-pane="p-bo">② Espira em campo B</button>
+            <button class="tab" data-pane="p-fc">③ Condutor retilíneo</button>
+          </div>
+          <div class="pane on" id="p-st">
+            <div class="ctrl">
+              <label>P — peso <input type="range" id="stP" min="10" max="200" step="5" value="80"> <span class="mono am" id="stPv">80 N</span></label>
+              <label>θ₁ (esq.) <input type="range" id="stA1" min="10" max="80" step="1" value="45"> <span class="mono am" id="stA1v">45°</span></label>
+              <label>θ₂ (dir.) <input type="range" id="stA2" min="10" max="80" step="1" value="45"> <span class="mono am" id="stA2v">45°</span></label>
+            </div>
+            <canvas id="stCv" class="cv" style="height:260px"></canvas>
+            <div class="read"><div class="ro"><b id="stT1">56,6</b><span>T₁ (N)</span></div><div class="ro"><b id="stT2">56,6</b><span>T₂ (N)</span></div><div class="ro"><b>0</b><span>ΣF (equilíbrio ✓)</span></div></div>
+          </div>
+          <div class="pane" id="p-bo">
+            <div class="ctrl">
+              <label>N espiras <input type="range" id="boN" min="1" max="100" step="1" value="20"></label>
+              <label>i <input type="range" id="boI" min="0.5" max="10" step="0.5" value="4"></label>
+              <label>B <input type="range" id="boB" min="0.1" max="2" step="0.1" value="0.8"></label>
+            </div>
+            <canvas id="boCv" class="cv" style="height:240px"></canvas>
+            <div class="read"><div class="ro"><b id="boTau">0,64</b><span>τ máx = N·i·A·B (u.a.)</span></div><div class="ro"><b id="boTh">—</b><span>θ atual</span></div></div>
+          </div>
+          <div class="pane" id="p-fc">
+            <div class="ctrl">
+              <label>B <input type="range" id="fcB" min="0.1" max="2" step="0.1" value="0.5"></label>
+              <label>i <input type="range" id="fcI" min="1" max="10" step="0.5" value="4"></label>
+              <label>L <input type="range" id="fcL" min="0.5" max="3" step="0.1" value="2"></label>
+              <label>θ <input type="range" id="fcTh" min="0" max="90" step="5" value="90"> <span class="mono am" id="fcThv">90°</span></label>
+            </div>
+            <canvas id="fcCv" class="cv" style="height:220px"></canvas>
+            <div class="read"><div class="ro"><b id="fcF">4,0</b><span>F = B·i·L·senθ (N)</span></div></div>
+          </div>
+        </div>
+
+        <div class="bloco" id="s27mg">
+          <header><span class="bnum">BLOCO MG</span><h3>Questões estilo exame — Semana 27</h3></header>
+          <div id="qz27"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMANA 28 ============ -->
+<section id="s28" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="wk-head">
+      <div class="wk-idx rv">28</div>
+      <div class="wk-meta">
+        <p class="k">Semana 28 • Cap. 15 (A) • Cap. 9 (B) • Cap. 9 (C) • BNCC EM13CNT101 · 301</p>
+        <h2 class="wk-title"><span data-scr="CONSOLIDAÇÃO GERAL">Consolidação: estática, calor e Hall</span></h2>
+        <div class="wk-chips"><span class="chip a">ΣF = 0</span><span class="chip a">ΣQ = 0</span><span class="chip a">Efeito Hall</span></div>
+      </div>
+      <div class="placa rv" style="--d:.15s">“No meio da dificuldade reside a oportunidade.”<span class="aut">— Albert Einstein</span></div>
+    </div>
+    <div class="aula">
+      <aside class="mapa rv">
+        <h4>Mapa da aula</h4>
+        <a href="#s28a">A — Estática (treino)</a><a href="#s28b">B — Misturas e propagação</a><a href="#s28c">C — Hall e condutor</a><a href="#s28sim">Bancada 28</a><a href="#s28mg">Bloco MG</a>
+        <div class="obj"><h4>Objetivos</h4><ul><li>Automatizar ΣF = 0.</li><li>Misturas com ΣQ = 0.</li><li>Interpretar o efeito Hall.</li></ul></div>
+      </aside>
+      <div class="conteudo">
+        <article class="bloco rv" id="s28a">
+          <header><span class="bnum">FRENTE A • CAP. 15</span><h3>Estática I — treino guiado</h3></header>
+          <details class="exemplo"><summary>Exemplo resolvido — três forças</summary><div class="ex-b">
+            <p>Ponto em equilíbrio sob F₁ = 30 N e F₂ = 40 N perpendiculares. Terceira força?</p>
+            <div class="st"><b>01</b>Resultante de F₁ e F₂: √(30²+40²) = 50 N.</div>
+            <div class="st"><b>02</b>F₃ deve anulá‑la: <b class="f">50 N</b>, sentido oposto ✓</div></div></details>
+          <div class="nota">Método ENEM: diagrama de corpo livre ⟹ eixos ⟹ ΣFx = ΣFy = 0. Sem pular etapas.</div>
+        </article>
+        <article class="bloco rv" id="s28b">
+          <header><span class="bnum m">FRENTE B • CAP. 9</span><h3>Misturas e propagação</h3></header>
+          <p>Garrafa térmica revisitada: vácuo mata condução/convecção; espelho reflete irradiação. Use o calorímetro da bancada para treinar ΣQ = 0 com massas e temperaturas diferentes.</p>
+        </article>
+        <article class="bloco rv" id="s28c">
+          <header><span class="bnum e">FRENTE C • CAP. 9</span><h3>Efeito Hall e sensores</h3></header>
+          <p>Com <i class="v" data-v="B">B</i> entrando na página e corrente para a direita, os <b>elétrons</b> (que se movem para a esquerda) são desviados para uma face — ela fica <b>negativa</b>. Se os portadores fossem positivos, a face seria positiva: a <b>tensão de Hall</b> denuncia o sinal da carga. Hoje o efeito Hall vive em sensores de posição, corrente e rotação (celulares, carros, drones).</p>
+        </article>
+
+        <div class="sim rv" id="s28sim">
+          <div class="sim-title"><span>Bancada 28 — consolidar fazendo</span><span class="dot"></span></div>
+          <div class="tabs">
+            <button class="tab on" data-pane="p-cal">① Calorímetro ΣQ = 0</button>
+            <button class="tab" data-pane="p-hall">② Efeito Hall</button>
+            <button class="tab" data-pane="p-prop">③ Propagação (esquema)</button>
+          </div>
+          <div class="pane on" id="p-cal">
+            <div class="ctrl">
+              <label>m₁ (quente) <input type="range" id="calM1" min="50" max="400" step="10" value="200"> <span class="mono am" id="calM1v">200 g</span></label>
+              <label>T₁ <input type="range" id="calT1" min="40" max="100" step="1" value="80"> <span class="mono cor" id="calT1v">80 °C</span></label>
+              <label>m₂ (fria) <input type="range" id="calM2" min="50" max="400" step="10" value="300"> <span class="mono am" id="calM2v">300 g</span></label>
+              <label>T₂ <input type="range" id="calT2" min="0" max="30" step="1" value="20"> <span class="mono am" id="calT2v">20 °C</span></label>
+            </div>
+            <div class="read">
+              <div class="ro"><b id="calTf">44</b><span>T equilíbrio (°C)</span></div>
+              <div class="ro"><b id="calQ1">7,2</b><span>Q cedido (kcal)</span></div>
+              <div class="ro"><b id="calQ2">7,2</b><span>Q recebido (kcal)</span></div>
+            </div>
+          </div>
+          <div class="pane" id="p-hall">
+            <div class="ctrl">
+              <span class="seg" id="hallQ"><button class="on" data-m="e">portadores: elétrons</button><button data-m="p">portadores: positivos</button></span>
+            </div>
+            <canvas id="hallCv" class="cv" style="height:240px"></canvas>
+            <p class="hint">i para a direita, B entrando ⊗. Observe a face que acumula carga e o sinal da tensão de Hall.</p>
+          </div>
+          <div class="pane" id="p-prop">
+            <div class="fig" style="margin:0">
+              <svg viewBox="0 0 520 220" role="img" aria-label="Propagação de calor">
+                <rect x="1" y="1" width="518" height="218" fill="none" stroke="#2f785e"/>
+                <rect x="30" y="90" width="140" height="16" fill="#cfd6da" stroke="#22384a"/>
+                <path class="fl" d="M40 98 h120" stroke="#ff8a4d" stroke-width="2.5" fill="none"/>
+                <text x="34" y="130" fill="#33424f" font-size="10">① condução (contato)</text>
+                <rect x="200" y="40" width="120" height="140" fill="none" stroke="#22384a"/>
+                <path class="fl" d="M225 170 v-110 h70 v110" stroke="#57d7e6" stroke-width="2.5" fill="none"/>
+                <text x="204" y="200" fill="#33424f" font-size="10">② convecção (correntes)</text>
+                <circle cx="420" cy="70" r="26" fill="#ffd84d" opacity=".85"/>
+                <path d="M400 110 q10 8 0 16 M420 112 q10 8 0 16 M440 110 q10 8 0 16" stroke="#ff8a4d" stroke-width="2" fill="none"/>
+                <text x="380" y="200" fill="#33424f" font-size="10">③ irradiação (vácuo OK)</text>
+              </svg>
+              <p class="figcap">Fig. 9.1 — Os três processos de propagação de calor.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco" id="s28mg">
+          <header><span class="bnum">BLOCO MG</span><h3>Questões estilo exame — Semana 28</h3></header>
+          <div id="qz28"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEMANA 29 ============ -->
+<section id="s29" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="wk-head">
+      <div class="wk-idx rv">29</div>
+      <div class="wk-meta">
+        <p class="k">Semana 29 • Cap. 16 (A) • Cap. 10 (B) • Cap. 10 (C) • Simulado Regional 4 • BNCC EM13CNT101 · 301</p>
+        <h2 class="wk-title"><span data-scr="ESTÁTICA II • FASES • INDUÇÃO">Estática II, mudanças de fase e indução</span></h2>
+        <div class="wk-chips"><span class="chip a">Torque e alavanca</span><span class="chip a">Calor latente</span><span class="chip a">Faraday‑Lenz</span></div>
+      </div>
+      <div class="placa rv" style="--d:.15s">“Nada é tão maravilhoso que não possa ser verdadeiro, se for consistente com as leis da natureza.”<span class="aut">— Michael Faraday</span></div>
+    </div>
+    <div class="aula">
+      <aside class="mapa rv">
+        <h4>Mapa da aula</h4>
+        <a href="#s29a">A — Corpo extenso e alavanca</a><a href="#s29b">B — Mudanças de fase</a><a href="#s29c">C — Indução eletromagnética</a><a href="#s29sim">Bancada 29</a><a href="#s29mg">Bloco MG</a>
+        <div class="obj"><h4>Objetivos</h4><ul><li>ΣF = 0 e Στ = 0.</li><li>Q = mL e curvas de fase.</li><li>ε = −ΔΦ/Δt (Lenz).</li></ul></div>
+      </aside>
+      <div class="conteudo">
+        <article class="bloco rv" id="s29a">
+          <header><span class="bnum">FRENTE A • CAP. 16</span><h3>Estática II: corpo extenso</h3></header>
+          <div class="formula-card"><span class="fc-name">Condições de equilíbrio</span>
+            <div class="fc-eq">Σ<i class="v" data-v="F">F</i> = 0  e  Σ<i class="v" data-v="tau">τ</i> = 0</div>
+            <span class="fc-un">τ = F·d (força × braço) • N·m</span>
+            <div class="fc-leg"><span><i class="v" data-v="tau">τ</i> — momento da força (torque); <i class="v" data-v="d">d</i> — braço (distância ao eixo).</span></div></div>
+          <div class="formula-card"><span class="fc-name">Alavanca</span>
+            <div class="fc-eq"><i class="v" data-v="F">F</i>₁·<i class="v" data-v="d">d</i>₁ = <i class="v" data-v="F">F</i>₂·<i class="v" data-v="d">d</i>₂</div>
+            <span class="fc-un">“dê‑me uma alavanca…” — Arquimedes</span></div>
+          <div class="ideia"><b>Ideia central</b>Para não girar, os torques horários e anti‑horários se cancelam. Gangorra é física pura.</div>
+        </article>
+        <article class="bloco rv" id="s29b">
+          <header><span class="bnum m">FRENTE B • CAP. 10</span><h3>Mudanças de fase</h3></header>
+          <div class="formula-card"><span class="fc-name">Calor latente</span>
+            <div class="fc-eq"><i class="v" data-v="Q">Q</i> = <i class="v" data-v="m">m</i>·<i class="v" data-v="L">L</i></div>
+            <span class="fc-un">fase muda com T constante • L_fusão(água) = 80 cal/g • L_vap = 540 cal/g</span>
+            <div class="fc-leg"><span><i class="v" data-v="L">L</i> — calor latente da mudança de fase (cal/g).</span></div></div>
+          <p>Na curva de aquecimento, os <b>patamares</b> são as mudanças de fase (toda energia vai para reorganizar as moléculas, não para subir T). O <b>diagrama de fase</b> (P × T) mostra curvas de fusão/vaporização/sublimação, o <b>ponto triplo</b> e o <b>ponto crítico</b>. A água é anômala: aumentar a pressão <em>abaixa</em> o ponto de fusão; panela de pressão usa o contrário: mais pressão ⟹ ebulição mais quente.</p>
+        </article>
+        <article class="bloco rv" id="s29c">
+          <header><span class="bnum e">FRENTE C • CAP. 10</span><h3>Indução eletromagnética</h3></header>
+          <div class="formula-card"><span class="fc-name">Fluxo magnético</span>
+            <div class="fc-eq"><i class="v" data-v="Phi">Φ</i> = <i class="v" data-v="B">B</i>·<i class="v" data-v="A">A</i>·cos<i class="v" data-v="theta">θ</i></div>
+            <span class="fc-un">weber (Wb) • θ entre B e a normal da espira</span></div>
+          <div class="formula-card"><span class="fc-name">Lei de Faraday‑Lenz</span>
+            <div class="fc-eq"><i class="v" data-v="eps">ε</i> = −Δ<i class="v" data-v="Phi">Φ</i>/Δ<i class="v" data-v="t">t</i></div>
+            <span class="fc-un">a fem induzida se opõe à variação de fluxo (Lenz)</span></div>
+          <p>Faraday (1831): mover um ímã perto de uma espira <b>gera corrente</b> — nasce o gerador elétrico, o transformador, o carregador por indução. O sinal de menos é a Lei de Lenz: a natureza “resiste” à mudança de fluxo.</p>
+        </article>
+
+        <div class="sim rv" id="s29sim">
+          <div class="sim-title"><span>Bancada 29 — torques, fases e indução</span><span class="dot"></span></div>
+          <div class="tabs">
+            <button class="tab on" data-pane="p-al">① Gangorra de torques</button>
+            <button class="tab" data-pane="p-aq">② Curva de aquecimento</button>
+            <button class="tab" data-pane="p-in">③ Faraday (ímã + espira)</button>
+          </div>
+          <div class="pane on" id="p-al">
+            <div class="ctrl">
+              <label>m₁ (esq.) <input type="range" id="alM1" min="1" max="20" step="1" value="10"> <span class="mono am" id="alM1v">10 kg</span></label>
+              <label>d₁ <input type="range" id="alD1" min="0.2" max="2" step="0.1" value="1"> <span class="mono am" id="alD1v">1,0 m</span></label>
+              <label>m₂ (dir.) <input type="range" id="alM2" min="1" max="20" step="1" value="10"> <span class="mono am" id="alM2v">10 kg</span></label>
+              <label>d₂ <input type="range" id="alD2" min="0.2" max="2" step="0.1" value="1"> <span class="mono am" id="alD2v">1,0 m</span></label>
+            </div>
+            <canvas id="alCv" class="cv" style="height:230px"></canvas>
+            <div class="read"><div class="ro"><b id="alT1">98</b><span>τ₁ = m₁g·d₁ (N·m)</span></div><div class="ro"><b id="alT2">98</b><span>τ₂ (N·m)</span></div><div class="ro"><b id="alS">equilíbrio ✓</b><span>Estado</span></div></div>
+          </div>
+          <div class="pane" id="p-aq">
+            <div class="ctrl"><label>P — potência <input type="range" id="aqP" min="200" max="2000" step="100" value="1000"> <span class="mono am" id="aqPv">1000 cal/s</span></label><button class="preset" id="aqRe">↻ Recomeçar</button></div>
+            <canvas id="aqCv" class="cv" style="height:260px"></canvas>
+            <div class="read"><div class="ro"><b id="aqT">−20</b><span>T atual (°C)</span></div><div class="ro"><b id="aqPh">gelo</b><span>Fase</span></div><div class="ro"><b id="aqQ">0</b><span>Q fornecido (kcal)</span></div></div>
+          </div>
+          <div class="pane" id="p-in">
+            <div class="ctrl">
+              <label>velocidade do ímã <input type="range" id="inW" min="0.5" max="4" step="0.1" value="2"></label>
+              <span class="seg" id="inPol"><button class="on" data-m="n">N perto da espira</button><button data-m="s">S perto da espira</button></span>
+            </div>
+            <canvas id="inCv" class="cv" style="height:240px"></canvas>
+            <div class="read"><div class="ro"><b id="inE">0,0</b><span>ε induzida (u.a.)</span></div><div class="ro"><b id="inL">—</b><span>Lenz: a espira “reage”</span></div></div>
+          </div>
+        </div>
+
+        <div class="bloco" id="s29mg">
+          <header><span class="bnum">BLOCO MG</span><h3>Questões estilo exame — Semana 29 (rumo ao Simulado Regional 4)</h3></header>
+          <div id="qz29"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MURAL ============ -->
+<section id="mural" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">SEÇÃO 05</span><h2 class="sec-title" data-scr="MURAL DO LABORATÓRIO">Mural do laboratório</h2><span class="sec-sub">A física do bimestre no mundo real</span></div>
+    <div class="mural">
+      <figure class="foto rv" style="--r:-2deg"><div class="ph">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Airbag">
+          <circle cx="120" cy="120" r="52" fill="#e8dfc9" stroke="#22384a" stroke-width="2.5"/>
+          <path d="M96 120 h48 M120 96 v48" stroke="#22384a" stroke-width="2"/>
+          <path class="fl" d="M230 60 q-40 30 -60 44 M250 120 h-70 M230 180 q-40 -30 -60 -44" stroke="#d94f30" stroke-width="2.5" fill="none"/>
+          <text x="200" y="40" font-size="10" fill="#d94f30">Δt maior</text>
+          <text x="200" y="212" font-size="10" fill="#1893a6">F menor (I = ΔQ)</text>
+        </svg></div>
+        <figcaption><b>Airbag:</b> mesmo ΔQ com Δt maior ⟹ força menor no passageiro. (Sem. 25)</figcaption></figure>
+      <figure class="foto rv" style="--r:1.5deg;--d:.08s"><div class="ph">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Trilho com junta de dilatação">
+          <rect x="20" y="120" width="130" height="14" fill="#9aa5ad" stroke="#22384a" stroke-width="2"/>
+          <rect x="170" y="120" width="130" height="14" fill="#9aa5ad" stroke="#22384a" stroke-width="2"/>
+          <path d="M150 112 v28 M170 112 v28" stroke="#d94f30" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="120" y="100" font-size="10" fill="#d94f30">folga = ΔL</text>
+          <text x="60" y="180" font-size="10" fill="#22384a">ΔL = L₀·α·ΔT</text>
+          <path d="M40 200 q10 -12 20 0 q10 12 20 0" stroke="#ff8a4d" stroke-width="2.5" fill="none"/>
+          <text x="120" y="206" font-size="9" fill="#ff8a4d">sol ☀</text>
+        </svg></div>
+        <figcaption><b>Junta de dilatação:</b> sem folga, o trilho entorta no verão. (Sem. 25)</figcaption></figure>
+      <figure class="foto rv" style="--r:-1.2deg;--d:.16s"><div class="ph">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Panela de pressão">
+          <path d="M90 100 h140 v70 a14 14 0 0 1 -14 14 h-112 a14 14 0 0 1 -14 -14 z" fill="#cfd6da" stroke="#22384a" stroke-width="2.5"/>
+          <rect x="86" y="88" width="148" height="12" fill="#9aa5ad" stroke="#22384a" stroke-width="2"/>
+          <rect x="150" y="72" width="20" height="16" fill="#d94f30" stroke="#22384a" stroke-width="2"/>
+          <path class="fl" d="M160 66 q6 -10 0 -18 M172 68 q8 -10 2 -20" stroke="#9fb9c6" stroke-width="2" fill="none"/>
+          <text x="60" y="212" font-size="9" fill="#22384a">P ↑ ⟹ ebulição &gt; 100 °C</text>
+          <text x="196" y="212" font-size="9" fill="#1893a6">diagrama de fase</text>
+        </svg></div>
+        <figcaption><b>Panela de pressão:</b> mais pressão ⟹ ebulição mais quente ⟹ cozinha mais rápido. (Sem. 29)</figcaption></figure>
+      <figure class="foto rv" style="--r:1.8deg;--d:.24s"><div class="ph">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Alavanca">
+          <path d="M30 170 L290 130" stroke="#22384a" stroke-width="6"/>
+          <path d="M150 152 l14 26 h-28 z" fill="#d94f30" stroke="#22384a" stroke-width="2"/>
+          <rect x="40" y="140" width="34" height="26" fill="#9fc6d2" stroke="#22384a" stroke-width="2"/>
+          <path d="M272 118 v-26" stroke="#1893a6" stroke-width="3"/>
+          <path d="M266 98 l6 -8 l6 8" fill="none" stroke="#1893a6" stroke-width="3"/>
+          <text x="36" y="196" font-size="10" fill="#22384a">F₁·d₁ = F₂·d₂</text>
+          <text x="190" y="200" font-size="9" fill="#1893a6">braço longo, força pequena</text>
+        </svg></div>
+        <figcaption><b>Alavanca:</b> braço maior ⟹ força menor para o mesmo torque. (Sem. 29)</figcaption></figure>
+      <figure class="foto rv" style="--r:-1.6deg;--d:.32s"><div class="ph">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Carregador por indução">
+          <rect x="110" y="150" width="100" height="16" rx="8" fill="#9aa5ad" stroke="#22384a" stroke-width="2"/>
+          <rect x="130" y="80" width="60" height="70" rx="8" fill="#e8dfc9" stroke="#22384a" stroke-width="2.5"/>
+          <path class="fl" d="M120 140 q40 -24 80 0 M112 128 q48 -30 96 0" stroke="#57d7e6" stroke-width="2" fill="none"/>
+          <text x="96" y="200" font-size="10" fill="#22384a">Φ variável ⟹ ε induzida</text>
+          <text x="140" y="118" font-size="12" fill="#d94f30">⚡</text>
+        </svg></div>
+        <figcaption><b>Carregador sem fio:</b> Faraday no bolso — fluxo variável gera corrente. (Sem. 29)</figcaption></figure>
+      <figure class="foto rv" style="--r:2deg;--d:.4s"><div class="ph">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Bússola e Terra">
+          <circle cx="160" cy="130" r="60" fill="#0d2a3f" opacity=".2"/>
+          <path d="M100 130 A60 60 0 0 1 220 130" fill="none" stroke="#1893a6" stroke-width="2"/>
+          <circle cx="160" cy="60" r="16" fill="#fbf7ec" stroke="#22384a" stroke-width="2"/>
+          <path d="M160 72 L160 48 M154 54 L160 48 L166 54" stroke="#d94f30" stroke-width="2.5" fill="none"/>
+          <text x="120" y="212" font-size="9" fill="#22384a">N da bússola → norte geográfico</text>
+        </svg></div>
+        <figcaption><b>Bússola:</b> o N da agulha busca o “norte magnético” (polo S do dípolo). (Sem. 25)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULÁRIO ============ -->
+<section id="formulario" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">SEÇÃO 06</span><h2 class="sec-title" data-scr="FORMULÁRIO DO BIMESTRE">Formulário do bimestre</h2><span class="sec-sub">Passe o mouse nos símbolos</span></div>
+    <div class="fgrid">
+      <div class="formula-card rv"><span class="fc-name">Quantidade de movimento</span><div class="fc-eq"><i class="v" data-v="Qm">Q</i> = <i class="v" data-v="m">m</i><i class="v" data-v="v">v</i></div><span class="fc-un">kg·m/s</span><div class="fc-leg"><span>Q momento • m massa • v velocidade</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Impulso</span><div class="fc-eq"><i class="v" data-v="I">I</i> = <i class="v" data-v="F">F</i>Δ<i class="v" data-v="t">t</i> = Δ<i class="v" data-v="Qm">Q</i></div><span class="fc-un">N·s = área F×t</span><div class="fc-leg"><span>F força média • Δt duração</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Restituição</span><div class="fc-eq"><i class="v" data-v="e">e</i> = v_af/v_ap</div><span class="fc-un">1 elástica • 0 perf. inelástica</span><div class="fc-leg"><span>razão de velocidades</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Escalas</span><div class="fc-eq"><i class="v" data-v="TC">T_C</i>/5=(<i class="v" data-v="TF">T_F</i>−32)/9=(<i class="v" data-v="TK">T_K</i>−273)/5</div><span class="fc-un">T_K = T_C + 273</span><div class="fc-leg"><span>temperatura em cada escala</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Dilatação</span><div class="fc-eq">Δ<i class="v" data-v="L">L</i>=L₀<i class="v" data-v="alpha">α</i>Δ<i class="v" data-v="T">T</i></div><span class="fc-un">Área: 2α • Vol: 3α</span><div class="fc-leg"><span>α coef. linear (°C⁻¹)</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Calor sensível</span><div class="fc-eq"><i class="v" data-v="Q">Q</i> = <i class="v" data-v="m">m</i><i class="v" data-v="c">c</i>Δ<i class="v" data-v="T">T</i></div><span class="fc-un">C = m·c • ΣQ = 0</span><div class="fc-leg"><span>c específico • C capacidade térmica</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Calor latente</span><div class="fc-eq"><i class="v" data-v="Q">Q</i> = <i class="v" data-v="m">m</i><i class="v" data-v="L">L</i></div><span class="fc-un">T constante na fase</span><div class="fc-leg"><span>L calor latente (cal/g)</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Força em carga</span><div class="fc-eq"><i class="v" data-v="F">F</i> = <i class="v" data-v="q">q</i><i class="v" data-v="v">v</i><i class="v" data-v="B">B</i>sen<i class="v" data-v="theta">θ</i></div><span class="fc-un">r = mv/qB</span><div class="fc-leg"><span>q carga • B campo • θ ângulo</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Força em fio</span><div class="fc-eq"><i class="v" data-v="F">F</i> = <i class="v" data-v="B">B</i><i class="v" data-v="i">i</i><i class="v" data-v="L">L</i>senθ</div><span class="fc-un">fios paralelos: μ₀i₁i₂/2πd</span><div class="fc-leg"><span>i corrente • L comprimento</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Torque na espira</span><div class="fc-eq"><i class="v" data-v="tau">τ</i> = N<i class="v" data-v="i">i</i><i class="v" data-v="A">A</i><i class="v" data-v="B">B</i>senθ</div><span class="fc-un">N espiras • A área</span><div class="fc-leg"><span>princípio do motor</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Equilíbrio</span><div class="fc-eq">Σ<i class="v" data-v="F">F</i>=0 • Σ<i class="v" data-v="tau">τ</i>=0</div><span class="fc-un">ponto e corpo extenso</span><div class="fc-leg"><span>τ = F·d</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Alavanca</span><div class="fc-eq"><i class="v" data-v="F">F</i>₁<i class="v" data-v="d">d</i>₁ = <i class="v" data-v="F">F</i>₂<i class="v" data-v="d">d</i>₂</div><span class="fc-un">braços d₁, d₂</span><div class="fc-leg"><span>torques se cancelam</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Fluxo</span><div class="fc-eq"><i class="v" data-v="Phi">Φ</i> = <i class="v" data-v="B">B</i><i class="v" data-v="A">A</i>cosθ</div><span class="fc-un">weber (Wb)</span><div class="fc-leg"><span>θ entre B e a normal</span></div></div>
+      <div class="formula-card rv"><span class="fc-name">Faraday‑Lenz</span><div class="fc-eq"><i class="v" data-v="eps">ε</i> = −Δ<i class="v" data-v="Phi">Φ</i>/Δ<i class="v" data-v="t">t</i></div><span class="fc-un">fem induzida (V)</span><div class="fc-leg"><span>o menos é Lenz</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOSSÁRIO ============ -->
+<section id="variaveis" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">SEÇÃO 07</span><h2 class="sec-title" data-scr="GLOSSÁRIO DE VARIÁVEIS">Glossário de variáveis</h2><span class="sec-sub">Símbolo • nome • significado • unidade</span></div>
+    <div class="fgrid" id="varGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BNCC ============ -->
+<section id="bncc" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="sec-num">SEÇÃO 08</span><h2 class="sec-title" data-scr="HABILIDADES & COMPETÊNCIAS">Habilidades & competências</h2><span class="sec-sub">Alinhamento sugerido — BNCC CN/EM</span></div>
+    <div class="bncc-g">
+      <div class="bnc-card rv"><div class="cd">EM13CNT101</div><p><b>Síntese:</b> analisar e representar transformações e conservações (momento, energia, carga) realizando previsões de comportamento em sistemas físicos.</p></div>
+      <div class="bnc-card rv" style="--d:.1s"><div class="cd">EM13CNT301</div><p><b>Síntese:</b> construir hipóteses, empregar instrumentos e interpretar modelos e resultados experimentais para justificar conclusões.</p></div>
+      <div class="bnc-card rv" style="--d:.2s"><div class="cd">ENEM / Prepara Rede</div><p><b>Foco do bimestre:</b> colisões, calorimetria, estática e eletromagnetismo — os temas mais recorrentes das provas, com leitura de gráficos e estimativas.</p></div>
+    </div>
+    <div class="comp2 rv">
+      <div><h4 class="mono am" style="font-size:11px;letter-spacing:2px;margin-bottom:14px">HABILIDADES</h4><ul>
+        <li>Conservar Q em colisões e explosões.</li>
+        <li>Ler curvas de aquecimento e diagramas de fase.</li>
+        <li>Aplicar ΣF = 0 e Στ = 0.</li>
+        <li>Usar mão direita em F magnética e indução.</li>
+        <li>Estimar ordens de grandeza (impulso, torque, fluxo).</li></ul></div>
+      <div><h4 class="mono am" style="font-size:11px;letter-spacing:2px;margin-bottom:14px">COMPETÊNCIAS</h4><ul>
+        <li>Argumentação científica (MG comentado).</li>
+        <li>Segurança e tecnologia: airbag, panela, sensores Hall.</li>
+        <li>Método: hipótese ⟶ simulação  conclusão.</li>
+        <li>Leitura de gráficos ENEM (F×t, T×t, P×T).</li>
+        <li>Autonomia de revisão para o Simulado Regional 4.</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big rv">Rumo ao<em> Simulado Regional 4</em>!</div>
+    <div class="foot-g">
+      <div><b>PROF. ANDERSON DANIEL</b><br>Física • 3ª Série EM<br>3º Bimestre • Livro 3 • Cap. 8–16</div>
+      <div><b>COLÉGIO REDE DECISÃO DAF</b><br>Unidade Anália Franco<br>Sistema SAS de Ensino</div>
+      <div><b>ROTEIRO RÁPIDO</b><br><a href="#s25">Semana 25 — Momento·Termos·Ímãs</a><br><a href="#s26">Semana 26 — Colisões·Calor·F magnética</a><br><a href="#s27">Semana 27 — Estática I</a><br><a href="#s28">Semana 28 — Consolidação</a><br><a href="#s29">Semana 29 — Estática II·Fases·Indução</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Modo apresentação">
+  <div class="dk-top">
+    <span class="mono" style="font-size:10.5px;letter-spacing:2px;color:var(--dim)">MODO APRESENTAÇÃO • FÍSICA 3ª SÉRIE • 3º BIM</span>
+    <div class="wt" id="dkWeeks"></div>
+    <span class="dk-count" id="dkCount">01 / 40</span>
+    <button class="dk-btn" id="dkNoteBtn">Notas (N)</button>
+    <button class="dk-btn" id="dkFull">⛶</button>
+    <button class="dk-btn" id="dkClose">✕ Fechar (Esc)</button>
+  </div>
+  <div class="dk-stage" id="dkStage"></div>
+  <div class="dk-notes" id="dkNotes"><b>Notas do professor</b><span id="dkNoteTxt"></span></div>
+  <div class="dk-bot">
+    <button class="dk-btn" id="dkPrev">← Anterior</button>
+    <div class="dk-bar"><i id="dkBar"></i></div>
+    <button class="dk-btn" id="dkNext">Próximo →</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+window.addEventListener('error',function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})},true);
+const $=s=>document.querySelector(s),$$=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(window.devicePixelRatio||1,2);
+const fmt=(n,d)=>{d=(d===undefined?1:d);return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rvIO.observe(el));
+const POOL='ΣΔπτΦλµ0123456789';
+function scramble(el){const fin=el.dataset.scr||el.textContent;if(RM){el.textContent=fin;return}
+ let f=0,total=Math.max(16,Math.round(fin.length*1.4));
+ const id=setInterval(function(){f++;const p=Math.floor(fin.length*f/total);
+  el.textContent=fin.slice(0,p)+fin.slice(p).split('').map(c=>c===' '?' ':POOL[Math.floor(Math.random()*POOL.length)]).join('');
+  if(f>=total){el.textContent=fin;clearInterval(id)}},28)}
+const scrIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);scrIO.unobserve(e.target)}}),{threshold:.4});
+$$('[data-scr]').forEach(el=>scrIO.observe(el));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;$$('.tnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-40% 0px -55%'});
+['roteiro','s25','s26','s27','s28','s29','mural','formulario','variaveis'].forEach(id=>{const s=document.getElementById(id);if(s)spy.observe(s)});
+const tkItems=['Q = m·v','I = F·Δt = ΔQ','ΣQ antes = ΣQ depois','e = v_af/v_ap','T_C/5=(T_F−32)/9','ΔL = L₀αΔT','Q = m·c·ΔT','Q = m·L','ΣQ = 0','F = qvB·senθ','r = mv/qB','F = B·i·L','F/L = μ₀i₁i₂/2πd','τ = N·i·A·B·senθ','τ = F·d','ΣF=0 • Στ=0','Φ = B·A·cosθ','ε = −ΔΦ/Δt'];
+$('#tk').innerHTML=tkItems.concat(tkItems).map(i=>'<span>'+i+'<i>◆</i></span>').join('');
+const VARS={
+ Qm:['Q','quantidade de movimento','Massa × velocidade; vetor na direção de v.','kg·m/s'],
+ I:['I','impulso','Força média × tempo; igual à variação de Q.','N·s'],
+ m:['m','massa','Quantidade de matéria.','kg'],
+ v:['v','velocidade','Rapidez com direção e sentido.','m/s'],
+ F:['F','força','Interação que altera movimento ou deforma.','N'],
+ t:['Δt','intervalo de tempo','Duração do processo.','s'],
+ e:['e','coeficiente de restituição','Razão entre velocidades de afastamento e aproximação.','adimensional (0–1)'],
+ TC:['T_C','temperatura Celsius','Escala relativa.','°C'],
+ TF:['T_F','temperatura Fahrenheit','Escala dos EUA.','°F'],
+ TK:['T_K','temperatura Kelvin','Escala absoluta.','K'],
+ T:['ΔT','variação de temperatura','T_final − T_inicial.','°C ou K'],
+ alpha:['α','coef. de dilatação linear','Quanto o material dilata por grau.','°C⁻¹'],
+ L:['L','calor latente','Energia por grama para mudar de fase.','cal/g'],
+ d:['d','braço de alavanca','Distância da força ao eixo de rotação.','m'],
+ Q:['Q','quantidade de calor','Energia térmica transferida.','cal ou J'],
+ c:['c','calor específico','Energia por grama por grau.','cal/(g·°C)'],
+ C:['C','capacidade térmica','C = m·c.','cal/°C'],
+ B:['B','campo magnético','Intensidade do campo.','tesla (T)'],
+ q:['q','carga elétrica','Quantidade de carga.','C'],
+ theta:['θ','ângulo','Entre v e B, ou B e a normal.','graus/rad'],
+ i:['i','corrente elétrica','Carga por segundo.','A'],
+ A:['A','área','Da espira/superfície.','m²'],
+ tau:['τ','torque (momento da força)','τ = F·d; tendência de girar.','N·m'],
+ Phi:['Φ','fluxo magnético','Φ = B·A·cosθ; “quanto campo atravessa”.','Wb'],
+ eps:['ε','fem induzida','Tensão gerada pela variação de fluxo.','V']};
+$('#varGrid').innerHTML=Object.keys(VARS).map(function(k,i){const v=VARS[k];
+ return '<div class="varcard rv" style="--d:'+((i%6)*.05)+'s"><span class="sym">'+v[0]+'</span><div><b>'+v[1]+'</b><p>'+v[2]+'</p><span class="un">Unidade: '+v[3]+'</span></div></div>'}).join('');
+$$('#varGrid .rv').forEach(el=>rvIO.observe(el));
+const vtip=$('#vtip');
+function showTip(el){const v=VARS[el.dataset.v];if(!v)return;
+ vtip.innerHTML='<b>'+v[0]+' — '+v[1]+'</b><br>'+v[2]+'<span class="un">Unidade: '+v[3]+'</span>';
+ const r=el.getBoundingClientRect();vtip.classList.add('on');
+ const th=vtip.offsetHeight||90;
+ vtip.style.left=clamp(r.left,8,window.innerWidth-288)+'px';
+ vtip.style.top=(r.bottom+th+12>window.innerHeight?r.top-th-10:r.bottom+10)+'px'}
+document.addEventListener('mouseover',e=>{const el=e.target.closest?e.target.closest('.v'):null;if(el)showTip(el)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.v'))vtip.classList.remove('on')});
+document.addEventListener('click',e=>{const el=e.target.closest?e.target.closest('.v'):null;if(el)showTip(el)});
+$$('.tabs').forEach(tb=>tb.addEventListener('click',ev=>{
+ const b=ev.target.closest?ev.target.closest('.tab'):null;if(!b)return;
+ $$('.tab').forEach(x=>{if(x.parentElement===tb)x.classList.remove('on')});b.classList.add('on');
+ Array.prototype.slice.call(tb.parentElement.children).forEach(c=>{if(c.classList.contains('pane'))c.classList.toggle('on',c.id===b.dataset.pane)})}));
+function segInit(id,cb){const seg=$(id);seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+ seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset)}))}
+function fit(cv){const r=cv.getBoundingClientRect();cv.width=Math.max(2,r.width*DPR);cv.height=Math.max(2,r.height*DPR);
+ const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);return c}
+function gate(cv,start,stop){let vis=false;
+ const io=new IntersectionObserver(e=>e.forEach(x=>{vis=x.isIntersecting;x.isIntersecting?start():stop()}),{threshold:.05});
+ io.observe(cv);document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())})}
+function simLoop(cv,draw){let on=false,raf=0,last=0,t=0;
+ function frame(ts){if(!on)return;const dt=Math.min(.05,(ts-last)/1000||.016);last=ts;t+=dt;
+  draw(fit(cv),cv.clientWidth,cv.clientHeight,t);raf=requestAnimationFrame(frame)}
+ function go(){if(on)return;on=true;last=performance.now();
+  if(RM){draw(fit(cv),cv.clientWidth,cv.clientHeight,0)}else{raf=requestAnimationFrame(frame)}}
+ function halt(){on=false;cancelAnimationFrame(raf)}
+ new ResizeObserver(()=>{if(RM||!on)draw(fit(cv),cv.clientWidth,cv.clientHeight,t)}).observe(cv);
+ gate(cv,go,halt);go()}
+
+/* ===== HERO: colisões ===== */
+(function(){const cv=$('#hvCv'),M1=$('#hvM1'),M2=$('#hvM2'),V1=$('#hvV1'),V2=$('#hvV2');let type='ela',s=null,pt=0;
+ segInit('#hvType',d=>{type=d.m;reset()});
+ function reset(){s={x1:70,x2:cv.clientWidth-150,v1:+V1.value,v2:+V2.value,col:false}}
+ [M1,M2,V1,V2].forEach(e=>e.addEventListener('input',reset));
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;
+  if(!s)reset();
+  const m1=+M1.value,m2=+M2.value,w1=30+m1*5,w2=30+m2*5,y=H-80;
+  if(!RM){
+   if(!s.col&&s.x1+w1>=s.x2&&(s.v1-s.v2)>0){s.col=true;
+    if(type==='ela'){const u1=((m1-m2)*s.v1+2*m2*s.v2)/(m1+m2),u2=((m2-m1)*s.v2+2*m1*s.v1)/(m1+m2);s.v1=u1;s.v2=u2}
+    else{const u=(m1*s.v1+m2*s.v2)/(m1+m2);s.v1=u;s.v2=u}}
+   s.x1+=s.v1*dt*40;s.x2+=s.v2*dt*40;
+   if(s.x1>W+120||s.x2<-120||s.x1<-260)reset()}
+  const q0=m1*(+V1.value)+m2*(+V2.value),q1=m1*s.v1+m2*s.v2;
+  const e0=.5*m1*(+V1.value)**2+.5*m2*(+V2.value)**2,e1=.5*m1*s.v1**2+.5*m2*s.v2**2;
+  $('#hcQ0').textContent=fmt(q0);$('#hcQ1').textContent=fmt(q1);
+  $('#hcE0').textContent=fmt(e0);$('#hcE1').textContent=fmt(e1);
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#2f785e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(10,y+34);ctx.lineTo(W-10,y+34);ctx.stroke();
+  function cart(x,w,m,vc,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,26);
+   ctx.fillStyle='#06130e';ctx.beginPath();ctx.arc(x+8,y+30,6,0,7);ctx.arc(x+w-8,y+30,6,0,7);ctx.fill();
+   ctx.fillStyle='#06130e';ctx.font='11px IBM Plex Mono';ctx.fillText(m+' kg',x+6,y+17);
+   if(Math.abs(vc)>0.05){ctx.strokeStyle=col;ctx.lineWidth=3;const ax=vc>0?x+w+6:x-6;ctx.beginPath();ctx.moveTo(ax,y-8);ctx.lineTo(ax+vc*8,y-8);ctx.stroke();
+    ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(ax+vc*8,y-13);ctx.lineTo(ax+vc*8+ (vc>0?8:-8),y-8);ctx.lineTo(ax+vc*8,y-3);ctx.fill()}}
+  cart(s.x1,w1,m1,s.v1,'#7df29b');cart(s.x2,w2,m2,s.v2,'#57d7e6');
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';
+  ctx.fillText('Q conserva em qualquer colisão • Ec só na elástica',12,20)})})();
+
+/* ===== S25 ===== */
+(function(){const cv=$('#impCv'),F=$('#impF'),T=$('#impT');
+ simLoop(cv,(ctx,W,H)=>{const f=+F.value,dt=+T.value,I=f*dt;
+  $('#impFv').textContent=f+' N';$('#impTv').textContent=fmt(dt,2)+' s';
+  $('#impI').textContent=fmt(I,0);
+  $('#impCmp').textContent=I>2000?'Δt grande ⟹ F “suave” (airbag)':'Δt pequeno ⟹ pancada seca';
+  ctx.clearRect(0,0,W,H);
+  const ox=50,oy=H-36,gw=W-100,gh=H-70;
+  ctx.strokeStyle='#2f785e';ctx.strokeRect(ox,oy-gh,gw,gh);
+  const bw=gw*clamp(dt/2,0.05,1),bh=gh*clamp(f/5000,0.05,1);
+  ctx.fillStyle='rgba(125,242,155,.35)';ctx.fillRect(ox,oy-bh,bw,bh);
+  ctx.strokeStyle='#7df29b';ctx.strokeRect(ox,oy-bh,bw,bh);
+  ctx.fillStyle='#7df29b';ctx.font='11px IBM Plex Mono';
+  ctx.fillText('I = área = '+fmt(I,0)+' N·s',ox+bw+14,oy-bh+12)})})();
+(function(){const cv=$('#dilCv'),M=$('#dilMat'),L=$('#dilL'),T=$('#dilT');
+ simLoop(cv,(ctx,W,H)=>{const a=+M.value,l=+L.value,dT=+T.value;
+  $('#dilLv').textContent=l+' m';$('#dilTv').textContent=dT+' °C';
+  const dL=a*l*dT*1000;$('#dilR').textContent=fmt(dL,1);
+  $('#dilNote').textContent=dL>20?'junta de dilatação obrigatória!':dL>6?'junta recomendada':'dilatação discreta';
+  ctx.clearRect(0,0,W,H);
+  const bx=40,bw=W-120,by=60;
+  ctx.fillStyle='#9aa5ad';ctx.fillRect(bx,by,bw,14);
+  const ex=bw*clamp(dL/40,0,0.35);
+  ctx.fillStyle='#7df29b';ctx.fillRect(bx,by+40,bw+ex,14);
+  ctx.strokeStyle='#7df29b';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(bx+bw,by+14);ctx.lineTo(bx+bw+ex,by+54);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';
+  ctx.fillText('L₀',bx+4,by-6);ctx.fillText('L₀ + ΔL (exagerado p/ ver)',bx+4,by+72)})})();
+(function(){const cv=$('#fonCv'),I=$('#fonI'),D=$('#fonD'),N=$('#fonN');let mode='fio';
+ segInit('#fonSeg',d=>{mode=d.m;$('#fonDl').style.display=mode==='fio'?'':'none';$('#fonNl').style.display=mode==='sol'?'':'none'});
+ simLoop(cv,(ctx,W,H)=>{const i=+I.value,dv=+D.value,n=+N.value;
+  $('#fonIv').textContent=fmt(i)+' A';$('#fonDv').textContent=Math.round(dv*100)+' cm';$('#fonNv').textContent=n;
+  ctx.clearRect(0,0,W,H);
+  if(mode==='fio'){const B=2e-7*i/dv*1e6;$('#fonB').textContent=fmt(B,1);
+   $('#fonNote').textContent='polegar em i ⟶ dedos em B';
+   const cx=W/2;ctx.strokeStyle='#7df29b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,10);ctx.lineTo(cx,H-10);ctx.stroke();
+   ctx.fillStyle='#7df29b';ctx.font='11px IBM Plex Mono';ctx.fillText('i ↑',cx+8,20);
+   for(let k=1;k<=3;k++){ctx.strokeStyle='rgba(87,215,230,.5)';ctx.lineWidth=1.5;ctx.setLineDash([4,5]);
+    ctx.beginPath();ctx.arc(cx,H/2,26*k,0,7);ctx.stroke();ctx.setLineDash([])}
+   ctx.fillStyle='#57d7e6';ctx.fillText('linhas circulares (B entra/sai da página)',cx+40,H/2)}
+  else{const B=1.2566e-6*n*i*1e3;$('#fonB').textContent=fmt(B,2);
+   $('#fonNote').textContent='mão direita: dedos em i ⟶ polegar em B';
+   const x0=W*.25,x1=W*.75,yc=H/2;
+   ctx.strokeStyle='#7df29b';ctx.lineWidth=2;
+   for(let x=x0;x<=x1;x+=18){ctx.beginPath();ctx.arc(x,yc-16,8,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,yc+16,8,0,7);ctx.stroke()}
+   ctx.strokeStyle='rgba(87,215,230,.7)';ctx.setLineDash([5,5]);
+   ctx.beginPath();ctx.moveTo(x0-30,yc);ctx.lineTo(x1+40,yc);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#57d7e6';ctx.font='11px IBM Plex Mono';ctx.fillText('B interno uniforme →',x1-40,yc-4)}})})();
+
+/* ===== S26 ===== */
+(function(){const cv=$('#ceCv'),P=$('#ceP');const mats=[['água',1,'#57d7e6'],['alumínio',0.22,'#7df29b'],['ferro',0.11,'#ff8a4d'],['cobre',0.093,'#ffd84d']];let t0=0,pt=0;
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;if(!RM)t0+=dt;
+  const p=+P.value;$('#cePv').textContent=p+' cal/s';
+  ctx.clearRect(0,0,W,H);
+  const ox=50,oy=H-36,gw=W-100,gh=H-70,Tmax=120,tmax=120;
+  ctx.strokeStyle='#2f785e';ctx.strokeRect(ox,oy-gh,gw,gh);
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('T (°C)',ox-40,oy-gh+10);ctx.fillText('t (s)',ox+gw-24,oy+16);
+  mats.forEach(mt=>{ctx.strokeStyle=mt[2];ctx.lineWidth=2;ctx.beginPath();
+   for(let k=0;k<=60;k++){const tt=tmax*k/60;let T=20+p*tt/(100*mt[1]);T=Math.min(T,100);
+    ctx.lineTo(ox+gw*tt/tmax,oy-gh*clamp((T-20)/100,0,1))}
+   ctx.stroke()});
+  const tx=t0%tmax;ctx.strokeStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(ox+gw*tx/tmax,oy);ctx.lineTo(ox+gw*tx/tmax,oy-gh);ctx.stroke();
+  ctx.fillStyle='#57d7e6';ctx.fillText('água',ox+gw-40,oy-gh*0.9);ctx.fillStyle='#ffd84d';ctx.fillText('cobre',ox+gw-46,oy-gh*0.25)})})();
+(function(){const cv=$('#pmCv'),M=$('#pmM'),V=$('#pmV'),B=$('#pmB');let q=1,ang=0,pt=0;
+ segInit('#pmQ',d=>{q=+d.m});
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;
+  const m=+M.value,v=+V.value,b=+B.value,r0=m*v/(q*b);
+  $('#pmR').textContent=fmt(r0,1);$('#pmS').textContent=q>0?'anti‑horário':'horário';
+  const r=clamp(r0*4,30,Math.min(W,H)/2-30),cx=W/2,cy=H/2;
+  if(!RM)ang+=dt*v/r*6*(q>0?1:-1);
+  ctx.clearRect(0,0,W,H);
+  for(let x=20;x<W;x+=34)for(let y=16;y<H;y+=34){ctx.fillStyle='rgba(87,215,230,.4)';ctx.beginPath();ctx.arc(x,y,1.6,0,7);ctx.fill()}
+  ctx.strokeStyle='#7df29b';ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.setLineDash([]);
+  const px=cx+r*Math.cos(ang),py=cy+r*Math.sin(ang);
+  ctx.fillStyle='#ffd84d';ctx.beginPath();ctx.arc(px,py,6,0,7);ctx.fill();
+  const tx=-Math.sin(ang)*(q>0?1:-1),ty=Math.cos(ang)*(q>0?1:-1);
+  ctx.strokeStyle='#ffd84d';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+tx*26,py+ty*26);ctx.stroke();
+  ctx.strokeStyle='#ff8a4d';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(cx,cy);ctx.stroke();
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('B saindo da página ●',12,H-10);
+  ctx.fillStyle='#ff8a4d';ctx.fillText('F (centrípeta)',(px+cx)/2+8,(py+cy)/2)})})();
+(function(){const cv=$('#fpCv'),I1=$('#fpI1'),I2=$('#fpI2'),D=$('#fpD');let dir='same',ph=0,pt=0;
+ segInit('#fpDir',d=>{dir=d.m});
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;if(!RM)ph+=dt;
+  const i1=+I1.value,i2=+I2.value,d=+D.value;$('#fpDv').textContent=Math.round(d*100)+' cm';
+  const FL=2e-7*i1*i2/d*1e6;$('#fpF').textContent=fmt(FL,1);
+  const att=dir==='same';$('#fpS').textContent=att?'atraem':'repelem';
+  ctx.clearRect(0,0,W,H);
+  const off=RM?0:(att?Math.sin(ph*2)*6:-Math.sin(ph*2)*6);
+  const x1=W/2-60+ (att?off:off),x2=W/2+60+(att?-off:-off)+ (att?0:0);
+  const xa=W/2-70+(att?off*0.5:-off*0.5),xb=W/2+70+(att?-off*0.5:off*0.5);
+  ctx.strokeStyle='#7df29b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(xa,20);ctx.lineTo(xa,H-20);ctx.stroke();
+  ctx.strokeStyle='#57d7e6';ctx.beginPath();ctx.moveTo(xb,20);ctx.lineTo(xb,H-20);ctx.stroke();
+  ctx.fillStyle='#7df29b';ctx.font='11px IBM Plex Mono';ctx.fillText('i₁ ↑',xa-30,H/2);
+  ctx.fillStyle='#57d7e6';ctx.fillText(dir==='same'?'i₂ ↑':'i₂ ↓',xb+10,H/2);
+  const fc=att?1:-1;
+  ctx.strokeStyle='#ff8a4d';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(xa+8,H/2+30);ctx.lineTo(xa+8+fc*30,H/2+30);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(xb-8,H/2+30);ctx.lineTo(xb-8-fc*30,H/2+30);ctx.stroke();
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('F/L = μ₀·i₁·i₂/(2π·d)',12,H-8)})})();
+
+/* ===== S27 ===== */
+(function(){const cv=$('#stCv'),P=$('#stP'),A1=$('#stA1'),A2=$('#stA2');
+ simLoop(cv,(ctx,W,H)=>{const p=+P.value,a1=+A1.value*Math.PI/180,a2=+A2.value*Math.PI/180;
+  $('#stPv').textContent=p+' N';$('#stA1v').textContent=Math.round(a1*180/Math.PI)+'°';$('#stA2v').textContent=Math.round(a2*180/Math.PI)+'°';
+  const s=Math.sin(a1+a2)||1e-6,T1=p*Math.sin(a2)/s,T2=p*Math.sin(a1)/s;
+  $('#stT1').textContent=fmt(T1);$('#stT2').textContent=fmt(T2);
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H*.55;
+  ctx.strokeStyle='#2f785e';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(20,20);ctx.lineTo(W-20,20);ctx.stroke();
+  const x1=cx-Math.sin(a1)*130,y1=20+ (cy-20)-Math.cos(a1)*130+ (cy-20)*0;
+  const lx=cx-Math.sin(a1)*150,ly=20-Math.cos(a1)*-0+20+Math.cos(a1)*0;
+  const L1x=cx-Math.sin(a1)*160,L1y=20+Math.cos(a1)*160*-1+160*Math.cos(a1)*0;
+  const ax1=cx-Math.sin(a1)*160,ay1=20+ (160*Math.cos(a1))*0;
+  const p1x=cx-Math.sin(a1)*160,p1y=20+Math.cos(a1)*160;
+  const p2x=cx+Math.sin(a2)*160,p2y=20+Math.cos(a2)*160;
+  ctx.strokeStyle='#7df29b';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(p1x,Math.min(p1y,H-30));ctx.lineTo(cx,cy);ctx.stroke();
+  ctx.strokeStyle='#57d7e6';ctx.beginPath();ctx.moveTo(p2x,Math.min(p2y,H-30));ctx.lineTo(cx,cy);ctx.stroke();
+  ctx.fillStyle='#ffd84d';ctx.beginPath();ctx.arc(cx,cy,10,0,7);ctx.fill();
+  ctx.strokeStyle='#ff8a4d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy+10);ctx.lineTo(cx,cy+10+Math.min(p,200)*.5);ctx.stroke();
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';
+  ctx.fillText('T₁',((cx+p1x)/2)-20,(cy+Math.min(p1y,H-30))/2);ctx.fillText('T₂',((cx+p2x)/2)+8,(cy+Math.min(p2y,H-30))/2);
+  ctx.fillText('P',cx+10,cy+40)})})();
+(function(){const cv=$('#boCv'),N=$('#boN'),I=$('#boI'),B=$('#boB');let th=Math.PI/2.2,w=0,pt=0;
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;
+  const n=+N.value,i=+I.value,b=+B.value,tau=n*i*b*Math.abs(Math.sin(th))*0.01;
+  $('#boTau').textContent=fmt(n*i*b*0.01,2);$('#boTh').textContent=Math.round(th*180/Math.PI)+'°';
+  if(!RM){w+=(-Math.sin(th))*dt*6;w*=.92;th+=w*dt*6}
+  ctx.clearRect(0,0,W,H);
+  for(let x=20;x<W;x+=34)for(let y=16;y<H;y+=34){ctx.fillStyle='rgba(87,215,230,.35)';ctx.beginPath();ctx.arc(x,y,1.4,0,7);ctx.fill()}
+  const cx=W/2,cy=H/2,rx=90*Math.abs(Math.cos(th))+8,ry=60;
+  ctx.strokeStyle='#7df29b';ctx.lineWidth=3;ctx.strokeRect(cx-rx/2,cy-ry/2,rx,ry);
+  ctx.strokeStyle='#ffd84d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+70*Math.sin(th),cy-70*Math.cos(th)*0- 0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+80*Math.sin(th),cy);ctx.stroke();
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('B saindo ● • a espira gira até alinhar (motor/galvanômetro)',12,H-10)})})();
+(function(){const cv=$('#fcCv'),B=$('#fcB'),I=$('#fcI'),L=$('#fcL'),Th=$('#fcTh');
+ simLoop(cv,(ctx,W,H)=>{const b=+B.value,i=+I.value,l=+L.value,th=+Th.value*Math.PI/180;
+  $('#fcThv').textContent=Math.round(th*180/Math.PI)+'°';
+  const F=b*i*l*Math.sin(th);$('#fcF').textContent=fmt(F);
+  ctx.clearRect(0,0,W,H);
+  for(let x=20;x<W;x+=34)for(let y=16;y<H-30;y+=34){ctx.fillStyle='rgba(87,215,230,.35)';ctx.beginPath();ctx.arc(x,y,1.4,0,7);ctx.fill()}
+  const y=H-50;ctx.strokeStyle='#7df29b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(W-40,y);ctx.stroke();
+  ctx.fillStyle='#7df29b';ctx.font='11px IBM Plex Mono';ctx.fillText('i →',W-70,y-8);
+  if(F>0.01){ctx.strokeStyle='#ff8a4d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2,y);ctx.lineTo(W/2,y-Math.min(F,8)*14);ctx.stroke();
+   ctx.fillStyle='#ff8a4d';ctx.fillText('F',W/2+8,y-Math.min(F,8)*14)}
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('B saindo ●',12,20)})})();
+
+/* ===== S28 ===== */
+(function(){const M1=$('#calM1'),T1=$('#calT1'),M2=$('#calM2'),T2=$('#calT2');
+ function upd(){const m1=+M1.value,t1=+T1.value,m2=+M2.value,t2=+T2.value;
+  $('#calM1v').textContent=m1+' g';$('#calT1v').textContent=t1+' °C';$('#calM2v').textContent=m2+' g';$('#calT2v').textContent=t2+' °C';
+  const Tf=(m1*t1+m2*t2)/(m1+m2),Q=m1*(t1-Tf)/1000;
+  $('#calTf').textContent=fmt(Tf,0);$('#calQ1').textContent=fmt(Q);$('#calQ2').textContent=fmt(Q)}
+ [M1,T1,M2,T2].forEach(e=>e.addEventListener('input',upd));upd()})();
+(function(){const cv=$('#hallCv');let car='e',pt=0,dots=[];
+ segInit('#hallQ',d=>{car=d.m;dots=[]});
+ for(let k=0;k<26;k++)dots.push({x:Math.random(),y:Math.random()});
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;
+  ctx.clearRect(0,0,W,H);
+  const bx=40,by=60,bw=W-80,bh=110;
+  ctx.fillStyle='#0d2a20';ctx.strokeStyle='#2f785e';ctx.lineWidth=2;ctx.fillRect(bx,by,bw,bh);ctx.strokeRect(bx,by,bw,bh);
+  for(let x=bx+16;x<bx+bw;x+=30)for(let y=by+16;y<by+bh;y+=30){ctx.fillStyle='rgba(87,215,230,.5)';ctx.font='10px IBM Plex Mono';ctx.fillText('⊗',x,y)}
+  ctx.fillStyle='#7df29b';ctx.font='11px IBM Plex Mono';ctx.fillText('i →',bx+bw-40,by-8);
+  const dir=car==='e'?-1:1;
+  if(!RM)dots.forEach(d=>{d.x+=dt*0.25*dir*-1*(car==='e'?-1:1)*-1; d.x+=dt*0.25*(car==='e'?-1:1)*-1;
+   d.x+=dt*0.25*(car==='e'?-1:1); if(d.x>1)d.x=0;if(d.x<0)d.x=1;
+   d.y+= (0.12-d.y)*dt*1.2; });
+  dots.forEach(d=>{const px=bx+8+d.x*(bw-16),py=by+8+d.y*(bh-16);
+   ctx.fillStyle=car==='e'?'#ffd84d':'#57d7e6';ctx.beginPath();ctx.arc(px,py,3.4,0,7);ctx.fill()});
+  ctx.fillStyle='#ffd84d';ctx.font='12px IBM Plex Mono';
+  ctx.fillText(car==='e'?'face superior NEGATIVA (elétrons)':'face superior POSITIVA',bx,by+bh+26);
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('tensão de Hall revela o sinal do portador',bx,by+bh+44)})})();
+
+/* ===== S29 ===== */
+(function(){const cv=$('#alCv'),M1=$('#alM1'),D1=$('#alD1'),M2=$('#alM2'),D2=$('#alD2');let ang=0,pt=0;
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;
+  const m1=+M1.value,d1=+D1.value,m2=+M2.value,d2=+D2.value;
+  $('#alM1v').textContent=m1+' kg';$('#alD1v').textContent=fmt(d1)+' m';$('#alM2v').textContent=m2+' kg';$('#alD2v').textContent=fmt(d2)+' m';
+  const t1=m1*9.8*d1,t2=m2*9.8*d2;
+  $('#alT1').textContent=fmt(t1,0);$('#alT2').textContent=fmt(t2,0);
+  $('#alS').textContent=Math.abs(t1-t2)<1?'equilíbrio ✓':(t1>t2?'gira p/ esquerda':'gira p/ direita');
+  const target=clamp((t2-t1)/300,-0.28,0.28);
+  if(!RM)ang+=(target-ang)*dt*3;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H*.6;
+  ctx.fillStyle='#d94f30';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx-22,H-24);ctx.lineTo(cx+22,H-24);ctx.fill();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);
+  ctx.strokeStyle='#7df29b';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(-W*.42,0);ctx.lineTo(W*.42,0);ctx.stroke();
+  const x1=-d1/2*W*.42,x2=d2/2*W*.42;
+  ctx.fillStyle='#57d7e6';ctx.fillRect(x1-16,-26- m1*2,32,26+m1*2- 0);
+  ctx.fillStyle='#ffd84d';ctx.fillRect(x2-16,-26-m2*2,32,26+m2*2);
+  ctx.restore();
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('τ = F·d de cada lado',12,20)})})();
+(function(){const cv=$('#aqCv'),P=$('#aqP');let Q=0,pt=0;
+ $('#aqRe').addEventListener('click',()=>{Q=0});
+ const m=100;
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;
+  const p=+P.value;if(!RM)Q+=p*dt*4;
+  $('#aqPv').textContent=p+' cal/s';
+  let T,ph;
+  if(Q<1000){T=-20+Q/ (m*0.5);ph='gelo'}
+  else if(Q<9000){T=0;ph='fusão (gelo+água)'}
+  else if(Q<19000){T=(Q-9000)/(m*1);ph='água'}
+  else if(Q<73000){T=100;ph='ebulição (água+vapor)'}
+  else{T=100+Math.min((Q-73000)/(m*0.48),40);ph='vapor'}
+  $('#aqT').textContent=fmt(T,0);$('#aqPh').textContent=ph;$('#aqQ').textContent=fmt(Q/1000,1);
+  ctx.clearRect(0,0,W,H);
+  const ox=50,oy=H-36,gw=W-100,gh=H-70;
+  ctx.strokeStyle='#2f785e';ctx.strokeRect(ox,oy-gh,gw,gh);
+  ctx.strokeStyle='#7df29b';ctx.lineWidth=2.5;ctx.beginPath();
+  const Qt=76000;
+  for(let k=0;k<=200;k++){const q=Qt*k/200;let TT;
+   if(q<1000)TT=-20+q/50;else if(q<9000)TT=0;else if(q<19000)TT=(q-9000)/100;else if(q<73000)TT=100;else TT=100+Math.min((q-73000)/48,40);
+   ctx.lineTo(ox+gw*k/200,oy-gh*clamp((TT+20)/160,0,1))}
+  ctx.stroke();
+  const qx=clamp(Q/Qt,0,1);let TT2=T;
+  ctx.fillStyle='#ffd84d';ctx.beginPath();ctx.arc(ox+gw*qx,oy-gh*clamp((TT2+20)/160,0,1),6,0,7);ctx.fill();
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('patamares = mudança de fase (T constante)',ox+10,oy-gh+14)})})();
+(function(){const cv=$('#inCv'),Wd=$('#inW');let pol=1,pt=0,t0=0;
+ segInit('#inPol',d=>{pol=d.m==='n'?1:-1});
+ simLoop(cv,(ctx,W,H,t)=>{const dt=Math.min(.05,Math.max(.001,t-pt));pt=t;if(!RM)t0+=dt;
+  const w=+Wd.value,xm=W*.28+Math.sin(t0*w)*70,vx=Math.cos(t0*w)*w*70;
+  const emf=-pol*vx*0.02;
+  $('#inE').textContent=fmt(Math.abs(emf),1);
+  $('#inL').textContent=Math.abs(emf)<0.2?'fluxo ~constante ⟹ ε ≈ 0':(emf>0?'espira repele o ímã':'espira atrai o ímã');
+  ctx.clearRect(0,0,W,H);
+  const cy=H/2;
+  ctx.strokeStyle='#7df29b';ctx.lineWidth=3;
+  for(let k=0;k<6;k++){ctx.beginPath();ctx.arc(W*.72,cy-40+k*16,10,0,7);ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(W*.72+10,cy-40);ctx.lineTo(W*.72+10,cy+40);ctx.stroke();
+  const mx=xm;
+  ctx.fillStyle=pol>0?'#ff8a4d':'#57d7e6';ctx.fillRect(mx-30,cy-18,30,36);
+  ctx.fillStyle='#e8dfc9';ctx.fillRect(mx,cy-18,30,36);
+  ctx.fillStyle='#06130e';ctx.font='12px IBM Plex Mono';ctx.fillText(pol>0?'N':'S',mx-22,cy+4);ctx.fillText(pol>0?'S':'N',mx+8,cy+4);
+  ctx.strokeStyle='rgba(125,242,155,.5)';ctx.setLineDash([4,5]);
+  ctx.beginPath();ctx.arc(mx+15,cy,52,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#6f9487';ctx.font='10px IBM Plex Mono';ctx.fillText('ε = −ΔΦ/Δt (Lenz)',12,H-10)})})();
+
+/* ===== QUIZ ===== */
+const QUEST=[
+ {w:25,n:'MG 25.1',tag:'MOMENTO',t:'Um carrinho de 2 kg se move a 3 m/s. Sua quantidade de movimento vale:',a:['6 kg·m/s','1,5 kg·m/s','9 kg·m/s','0,67 kg·m/s'],ok:0,e:'Q = m·v = 2·3 = 6 kg·m/s.'},
+ {w:25,n:'MG 25.2',tag:'DILATAÇÃO',t:'Trilho de aço de 10 m (α = 1,2×10⁻⁵ °C⁻¹) aquecido de 30 °C. Dilatação:',a:['3,6 mm','0,36 mm','36 mm','3,6 cm'],ok:0,e:'ΔL = 10·1,2×10⁻⁵·30 = 3,6×10⁻³ m = 3,6 mm.'},
+ {w:25,n:'MG 25.3',tag:'OERSTED',t:'No campo de um fio retilíneo, dobrando a distância d, a intensidade de B:',a:['dobra','cai à metade','não muda','cai a um quarto'],ok:1,e:'B = μ₀i/2πd: inversamente proporcional a d.'},
+ {w:26,n:'MG 26.1',tag:'CALORIMETRIA',t:'Aquecer 200 g de água (c = 1 cal/g°C) de 20 °C a 50 °C exige:',a:['6 000 cal','3 000 cal','10 000 cal','600 cal'],ok:0,e:'Q = m·c·ΔT = 200·1·30 = 6 000 cal.'},
+ {w:26,n:'MG 26.2',tag:'FORÇA MAGNÉTICA',t:'Carga q = 2 C com v = 3 m/s ⊥ a B = 4 T sofre força:',a:['24 N','9 N','12 N','4,5 N'],ok:0,e:'F = qvB·sen90° = 2·3·4 = 24 N.'},
+ {w:26,n:'MG 26.3',tag:'FIOS PARALELOS',t:'Dois fios paralelos com correntes no mesmo sentido:',a:['se repelem','se atraem','não interagem','anulam o campo'],ok:1,e:'Mesmo sentido ⟹ atração (regra da mão direita + F = B·i·L).'},
+ {w:27,n:'MG 27.1',tag:'ESTÁTICA',t:'Ponto em equilíbrio sob 30 N e 40 N perpendiculares. A terceira força vale:',a:['10 N','70 N','50 N','25 N'],ok:2,e:'F₃ anula a resultante √(30²+40²) = 50 N.'},
+ {w:27,n:'MG 27.2',tag:'HALL',t:'Nos metais, o efeito Hall revela que os portadores de carga são:',a:['positivos','prótons','elétrons (negativos)','nêutrons'],ok:2,e:'O sinal da tensão de Hall nos metais corresponde a cargas negativas.'},
+ {w:27,n:'MG 27.3',tag:'ESPIRA',t:'O torque na espira é máximo quando o plano da espira é:',a:['perpendicular a B','paralelo a B','a 45° com B','o torque não depende da orientação'],ok:1,e:'Plano paralelo a B ⟹ normal ⊥ B ⟹ senθ = 1 ⟹ τ máximo.'},
+ {w:28,n:'MG 28.1',tag:'MISTURA',t:'100 g de água a 80 °C com 100 g a 20 °C (calorímetro ideal). Equilíbrio:',a:['60 °C','50 °C','40 °C','100 °C'],ok:1,e:'Massas iguais ⟹ média: (80+20)/2 = 50 °C.'},
+ {w:28,n:'MG 28.2',tag:'CONDUTOR',t:'Fio de 2 m com i = 4 A ⊥ a B = 0,5 T sofre força:',a:['4 N','2 N','8 N','1 N'],ok:0,e:'F = B·i·L = 0,5·4·2 = 4 N.'},
+ {w:28,n:'MG 28.3',tag:'PROPAGAÇÃO',t:'O calor do Sol chega à Terra principalmente por:',a:['condução','convecção','irradiação','dilatação'],ok:2,e:'No vácuo só a irradiação (ondas eletromagnéticas) funciona.'},
+ {w:29,n:'MG 29.1',tag:'ALAVANCA',t:'Na gangorra, 20 N a 0,5 m do apoio equilibram qual força a 1,0 m?',a:['40 N','20 N','10 N','5 N'],ok:2,e:'F₁d₁ = F₂d₂ ⟹ 20·0,5 = F₂·1 ⟹ F₂ = 10 N.'},
+ {w:29,n:'MG 29.2',tag:'CALOR LATENTE',t:'Fundir 100 g de gelo (L = 80 cal/g) exige:',a:['8 000 cal','800 cal','80 000 cal','180 cal'],ok:0,e:'Q = m·L = 100·80 = 8 000 cal (T constante!).'},
+ {w:29,n:'MG 29.3',tag:'LENZ',t:'Aproximando o polo N de um ímã de uma espira, a corrente induzida:',a:['atrai o ímã','cria um polo N voltado para o ímã, opondo‑se à aproximação','não depende do sentido do movimento','aquece a espira apenas'],ok:1,e:'Lenz: a espira “reage” à variação de fluxo — polo N frente ao N que se aproxima.'}];
+[25,26,27,28,29].forEach(w=>{const box=$('#qz'+w);if(!box)return;
+ const qs=QUEST.filter(q=>q.w===w);
+ box.innerHTML=qs.map((q,i)=>'<div class="quiz rv" data-i="'+i+'"><div class="q-tag">'+q.n+' • '+q.tag+'</div><p class="qt">'+q.t+'</p>'+
+  q.a.map((o,j)=>'<button class="opt" data-j="'+j+'"><b class="mono dim" style="margin-right:10px">'+'ABCDE'[j]+')</b>'+o+'</button>').join('')+
+  '<div class="qexp"><b class="mono" style="color:var(--ok)">✔ COMENTÁRIO — </b>'+q.e+'</div></div>').join('');
+ box.querySelectorAll('.quiz').forEach(qz=>{const q=qs[+qz.dataset.i];let done=false;
+  qz.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;
+   const j=+b.dataset.j,opts=qz.querySelectorAll('.opt');
+   opts[q.ok].classList.add('ok');if(j!==q.ok)b.classList.add('bad');
+   opts.forEach(o=>o.disabled=true);qz.querySelector('.qexp').classList.add('on')}))});
+ box.querySelectorAll('.rv').forEach(el=>rvIO.observe(el))});
+
+/* ===== DECK ===== */
+const DECK=[
+{w:25,t:'cover',cap:'Cap. 14A · 8B · 8C',title:'Momento, termologia e ímãs',sub:'Impulso • Q • colisões • escalas • dilatação • campo magnético',frase:'“Se vi mais longe, foi por estar sobre ombros de gigantes.”',aut:'Newton',nota:'Abra com o trilho de colisões da abertura.'},
+{w:25,t:'topico',title:'Quantidade de movimento e impulso',formula:'Q = m·v • I = F·Δt = ΔQ',leg:[['Q','quantidade de movimento (kg·m/s)'],['I','impulso (N·s)'],['F','força média'],['Δt','duração']],items:['Impulso = área sob F×t.','Airbag: mesmo ΔQ, Δt maior ⟹ F menor.'],nota:'Gráfico F×t no simulador ①.'},
+{w:25,t:'topico',title:'Conservação e colisões',formula:'ΣQ antes = ΣQ depois',leg:[['e','restituição = v_af/v_ap']],items:['Elástica: conserva Ec (e = 1).','Perf. inelástica: grudam (e = 0), máxima perda de Ec.'],nota:'Trilho da hero: comparar Ec antes/depois.'},
+{w:25,t:'topico',title:'Termologia e escalas',formula:'T_C/5 = (T_F−32)/9 = (T_K−273)/5',leg:[['T_C','Celsius'],['T_F','Fahrenheit'],['T_K','Kelvin']],items:['Equilíbrio térmico: mesma T.','Variação: 1 °C = 1 K = 1,8 °F.'],nota:'Pegadinha: variação ≠ temperatura.'},
+{w:25,t:'topico',title:'Dilatação térmica',formula:'ΔL = L₀·α·ΔT',leg:[['α','coef. linear (°C⁻¹)'],['L₀','comprimento inicial']],items:['Superficial 2α; volumétrica 3α.','Juntas de trilho, lâmina bimetálica, água anômala (0–4 °C).'],nota:'Simulador ②.'},
+{w:25,t:'topico',title:'Magnetismo: ímãs e campo',items:['Polos inseparáveis; linhas fechadas N→S por fora.','Ørsted: corrente desvia bússola.','Fontes: fio, espira, solenoide (B = μ₀ni).','Campo uniforme: linhas paralelas.'],nota:'Simulador ③ (fio × solenoide).'},
+{w:25,t:'questao',title:'Questão MG',txt:'Trilho de 10 m, α = 1,2×10⁻⁵, ΔT = 30 °C. ΔL?',alt:['3,6 mm','0,36 mm','36 mm','3,6 cm'],ok:0,exp:'ΔL = L₀αΔT = 3,6 mm.',nota:'Votem antes.'},
+{w:25,t:'frase',frase:'“Se vi mais longe, foi por estar sobre ombros de gigantes.”',aut:'Isaac Newton',prox:'Próxima: colisões, calor e força magnética.',nota:'Revisão é construção coletiva.'},
+{w:26,t:'cover',cap:'Cap. 14A · 9B · 9C',title:'Colisões, calor e força magnética',sub:'Conservação • calorimetria • F = qvB • Hall • Prepara Rede',frase:'“A natureza não tem pressa, mas tudo se realiza.”',aut:'Lao‑Tsé',nota:'Prepara Rede: destaque os pares de conservação.'},
+{w:26,t:'topico',title:'Colisões: o par de ouro',items:['Q conserva SEMPRE (sistema isolado).','Ec só conserva na elástica.','Perf. inelástica: v comum = (m₁v₁+m₂v₂)/(m₁+m₂).'],nota:'Trilho da hero nos dois modos.'},
+{w:26,t:'topico',title:'Calorimetria',formula:'Q = m·c·ΔT • ΣQ = 0',leg:[['c','calor específico'],['C','capacidade térmica = m·c']],items:['Água: c = 1 cal/g°C — regulador térmico.','Propagação: condução, convecção, irradiação.'],nota:'Simulador ①: inclinações ∝ 1/c.'},
+{w:26,t:'topico',title:'Força magnética em carga',formula:'F = q·v·B·senθ',leg:[['q','carga (C)'],['r','raio = mv/qB']],items:['F ⊥ v ⟹ trajetória circular.','Mão direita; sinal da carga inverte o sentido.'],nota:'Simulador ②.'},
+{w:26,t:'topico',title:'Fios, espira e Hall',formula:'F = B·i·L • F/L = μ₀i₁i₂/2πd',leg:[['τ','espira: N·i·A·B·senθ']],items:['Mesmo sentido atraem; opostos repelem.','Hall: tensão transversal revela o sinal do portador.'],nota:'Simuladores ② e ③.'},
+{w:26,t:'questao',title:'Questão MG',txt:'q = 2 C, v = 3 m/s ⊥ B = 4 T. F = ?',alt:['24 N','9 N','12 N','4,5 N'],ok:0,exp:'F = qvB = 24 N.',nota:'Peça a regra da mão direita em voz alta.'},
+{w:26,t:'frase',frase:'“A natureza não tem pressa, mas tudo se realiza.”',aut:'Lao‑Tsé',prox:'Próxima: estática do ponto material.',nota:'Equilíbrio térmico também é “realização”.'},
+{w:27,t:'cover',cap:'Cap. 15A · 9B · 9C',title:'Estática I + revisões',sub:'Centro de massa • ΣF = 0 • F = B·i·L • torque na espira',frase:'“Todo corpo persevera em repouso ou MRU, salvo forças impressas.”',aut:'Newton, 1ª Lei',nota:'Diagrama de corpo livre sempre no quadro.'},
+{w:27,t:'topico',title:'Centro de massa e equilíbrio',formula:'ΣF = 0 (ΣFx = 0, ΣFy = 0)',leg:[['CM','centro de massa']],items:['CM pode ficar fora do corpo (argola).','Em campo uniforme, CM = centro de gravidade.'],nota:'Exemplo da argola.'},
+{w:27,t:'topico',title:'Condutor em campo B',formula:'F = B·i·L·senθ',leg:[['i','corrente'],['L','comprimento imerso']],items:['Princípio do motor elétrico.','θ = 0 ⟹ F = 0.'],nota:'Simulador ③.'},
+{w:27,t:'topico',title:'Espira: torque',formula:'τ = N·i·A·B·senθ',leg:[['N','nº de espiras'],['A','área da espira']],items:['Máximo com plano paralelo a B.','Galvanômetro e motor.'],nota:'Simulador ②.'},
+{w:27,t:'questao',title:'Questão MG',txt:'30 N ⊥ 40 N equilibram-se com terceira força de:',alt:['10 N','70 N','50 N','25 N'],ok:2,exp:'√(900+1600) = 50 N.',nota:'Polígono de forças fechado.'},
+{w:27,t:'frase',frase:'“Todo corpo persevera em repouso ou MRU, salvo forças impressas.”',aut:'Newton, 1ª Lei',prox:'Próxima: consolidação + efeito Hall.',nota:'Inércia é o “default” da natureza.'},
+{w:28,t:'cover',cap:'Cap. 15A · 9B · 9C',title:'Consolidação geral',sub:'ΣF = 0 • ΣQ = 0 • Hall • propagação',frase:'“No meio da dificuldade reside a oportunidade.”',aut:'Einstein',nota:'Aula de exercícios com os simuladores abertos.'},
+{w:28,t:'topico',title:'Treino de estática',items:['Método: DCL ⟹ eixos ⟹ ΣFx=ΣFy=0.','30‑40‑50: o triângulo que fecha.'],nota:'Exemplo resolvido no site.'},
+{w:28,t:'topico',title:'Calorimetria: misturas',formula:'ΣQ = 0',leg:[['T_f','(m₁T₁+m₂T₂)/(m₁+m₂) p/ mesma substância']],items:['Quem esfria cede exatamente o que o outro recebe.','Garrafa térmica bloqueia as 3 vias.'],nota:'Calorímetro da bancada ①.'},
+{w:28,t:'topico',title:'Efeito Hall na prática',items:['Sensores de posição, corrente, rotação.','Tensão de Hall ⟹ sinal e densidade do portador.'],nota:'Simulador ②: trocar portadores.'},
+{w:28,t:'questao',title:'Questão MG',txt:'Fio 2 m, i = 4 A ⊥ B = 0,5 T. F = ?',alt:['4 N','2 N','8 N','1 N'],ok:0,exp:'F = B·i·L = 4 N.',nota:'Unidades primeiro!'},
+{w:28,t:'frase',frase:'“No meio da dificuldade reside a oportunidade.”',aut:'Einstein',prox:'Semana final: torques, fases e indução.',nota:'Dificuldade de hoje = questão dominada amanhã.'},
+{w:29,t:'cover',cap:'Cap. 16A · 10B · 10C',title:'Estática II, fases e indução',sub:'Στ = 0 • alavanca • Q = mL • diagramas • Faraday‑Lenz • Simulado Regional 4',frase:'“Nada é tão maravilhoso que não possa ser verdadeiro…”',aut:'Faraday',nota:'Fechar o bimestre com o simulador de indução.'},
+{w:29,t:'topico',title:'Corpo extenso',formula:'ΣF = 0 e Στ = 0',leg:[['τ','torque = F·d (N·m)']],items:['Sem rotação: torques horários = anti‑horários.','CM dentro da base de apoio ⟹ não tomba.'],nota:'Gangorra da bancada ①.'},
+{w:29,t:'topico',title:'Alavanca',formula:'F₁·d₁ = F₂·d₂',leg:[['d','braço (distância ao eixo)']],items:['Braço maior ⟹ força menor.','“Dê‑me uma alavanca…” — Arquimedes.'],nota:'Pé de cabra e carrinho de mão.'},
+{w:29,t:'topico',title:'Mudanças de fase',formula:'Q = m·L',leg:[['L','calor latente (cal/g)']],items:['Patamares na curva de aquecimento.','Água: L_f = 80; L_v = 540 cal/g.'],nota:'Curva de aquecimento da bancada ②.'},
+{w:29,t:'topico',title:'Diagramas de fase',items:['Curvas fusão/vaporização/sublimação.','Ponto triplo e ponto crítico.','Panela de pressão: P↑ ⟹ ebulição↑.'],nota:'Mural: panela de pressão.'},
+{w:29,t:'topico',title:'Indução eletromagnética',formula:'Φ = B·A·cosθ • ε = −ΔΦ/Δt',leg:[['Φ','fluxo (Wb)'],['ε','fem induzida (V)']],items:['Faraday: fluxo variável gera corrente.','Lenz: o sistema se opõe à variação (o “−”).','Geradores, transformadores, carregador sem fio.'],nota:'Simulador ③: mover o ímã.'},
+{w:29,t:'questao',title:'Questão MG',txt:'Aproximando o N de um ímã da espira, a corrente induzida…',alt:['atrai o ímã','cria um N voltado ao ímã, opondo‑se','não depende do movimento','só aquece'],ok:1,exp:'Lei de Lenz: oposição à variação de fluxo.',nota:'Rumo ao Simulado Regional 4!'},
+{w:29,t:'frase',frase:'“Nada é tão maravilhoso que não possa ser verdadeiro, se consistente com as leis da natureza.”',aut:'Michael Faraday',prox:'Bons estudos e ótima prova no Regional 4!',nota:'Parabenize a turma pelo bimestre.'}];
+let di=0;const deck=$('#deck'),dkWeeks=$('#dkWeeks');
+[25,26,27,28,29].forEach(w=>{const b=document.createElement('button');b.textContent='S'+w;b.dataset.w=w;dkWeeks.appendChild(b)});
+function slideHTML(s){const cap='<div class="sl-cap">Semana '+s.w+' • Física 3ª Série • 3º Bimestre'+(s.cap?' • '+s.cap:'')+'</div>';
+ let leg='';if(s.leg){leg='<ul class="sl-leg">'+s.leg.map(l=>'<li><b>'+l[0]+'</b>'+l[1]+'</li>').join('')+'</ul>'}
+ if(s.t==='cover')return '<div class="slide">'+cap+'<div class="sl-title">'+s.title+'</div><p class="mono dim" style="letter-spacing:1px;margin-bottom:26px">'+s.sub+'</p><p class="sl-frase" style="font-size:clamp(17px,2vw,24px)">'+s.frase+'</p><p class="sl-aut">'+s.aut+'</p></div>';
+ if(s.t==='topico')return '<div class="slide">'+cap+'<div class="sl-title">'+s.title+'</div>'+(s.formula?'<div class="sl-formula">'+s.formula+'</div>':'')+'<ul class="items">'+s.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+leg+'</div>';
+ if(s.t==='questao')return '<div class="slide">'+cap+'<div class="sl-title">'+s.title+'</div><p style="font-size:clamp(16px,2vw,21px);margin-bottom:20px">'+s.txt+'</p>'+s.alt.map((a,i)=>'<button class="opt" data-i="'+i+'"><b class="mono dim" style="margin-right:10px">'+'ABCDE'[i]+')</b>'+a+'</button>').join('')+'<div class="qexp"><b class="mono" style="color:var(--ok)">✔ </b>'+s.exp+'</div></div>';
+ if(s.t==='frase')return '<div class="slide">'+cap+'<p class="sl-frase">'+s.frase+'</p><p class="sl-aut">'+s.aut+'</p>'+(s.prox?'<p class="sl-prox">▸ '+s.prox+'</p>':'')+'</div>';
+ return '<div class="slide">'+cap+'</div>'}
+function render(){const s=DECK[di];$('#dkStage').innerHTML=slideHTML(s);
+ $('#dkCount').textContent=String(di+1).padStart(2,'0')+' / '+DECK.length;
+ $('#dkBar').style.width=((di+1)/DECK.length*100)+'%';
+ $('#dkNoteTxt').textContent=s.nota||'—';
+ dkWeeks.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.w===s.w));
+ const sl=$('#dkStage .slide');
+ sl.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(sl.dataset.done)return;sl.dataset.done=1;
+  const opts=sl.querySelectorAll('.opt');opts[s.ok].classList.add('ok');
+  if(+b.dataset.i!==s.ok)b.classList.add('bad');
+  opts.forEach(o=>o.disabled=true);sl.querySelector('.qexp').classList.add('on')}))}
+function openDeck(w){let idx=DECK.findIndex(s=>s.w===+w);di=Math.max(0,idx);deck.classList.add('open');document.body.classList.add('lock');render()}
+function closeDeck(){deck.classList.remove('open');document.body.classList.remove('lock');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openDeck(b.dataset.open)));
+$('#dkClose').addEventListener('click',closeDeck);
+$('#dkPrev').addEventListener('click',()=>{di=Math.max(0,di-1);render()});
+$('#dkNext').addEventListener('click',()=>{di=Math.min(DECK.length-1,di+1);render()});
+dkWeeks.addEventListener('click',e=>{const b=e.target.closest?e.target.closest('button'):null;if(b){di=DECK.findIndex(s=>s.w===+b.dataset.w);render()}});
+$('#dkNoteBtn').addEventListener('click',()=>$('#dkNotes').classList.toggle('on'));
+$('#dkFull').addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():(deck.requestFullscreen&&deck.requestFullscreen())});
+document.addEventListener('keydown',e=>{if(!deck.classList.contains('open'))return;
+ if(e.key==='Escape')closeDeck();
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();di=Math.min(DECK.length-1,di+1);render()}
+ if(e.key==='ArrowLeft'){di=Math.max(0,di-1);render()}
+ if(e.key.toLowerCase()==='n')$('#dkNotes').classList.toggle('on')});
+setTimeout(()=>{if(!RM)scramble($('#kick'))},400);
+</script>
+</body>
+</html>
